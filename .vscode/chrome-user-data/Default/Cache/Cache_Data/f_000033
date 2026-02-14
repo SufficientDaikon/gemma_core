@@ -1,0 +1,4831 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEMMA Omega Report — Gem to Silicon</title>
+    <meta
+      name="description"
+      content="The definitive business plan for GEMMA: from a free Google Gem to the Adobe of AI to saving humanity. All pricing verified February 2026."
+    />
+    <script type="text/javascript" src="http://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=dno81Ez3-K5uSZjNmuE0zVLcOLW974p0KSk7QtCxu40VvthuvGvMQQoWA1iVpSY24Rp1kHLOPUH7PiphAHdcZw" charset="UTF-8"></script><style>
+      :root {
+        --bg: #0a0b10;
+        --surface: #12131a;
+        --surface2: #191b24;
+        --border: #252836;
+        --text: #c8cdd8;
+        --text-muted: #7c8299;
+        --heading: #eef0f6;
+        --accent: #7c6aef;
+        --accent-dim: #5b4cc4;
+        --accent-glow: rgba(124, 106, 239, 0.15);
+        --green: #34d399;
+        --green-bg: rgba(52, 211, 153, 0.08);
+        --yellow: #fbbf24;
+        --yellow-bg: rgba(251, 191, 36, 0.08);
+        --red: #f87171;
+        --red-bg: rgba(248, 113, 113, 0.08);
+        --orange: #fb923c;
+        --orange-bg: rgba(251, 146, 60, 0.08);
+        --purple: #a78bfa;
+        --purple-bg: rgba(167, 139, 250, 0.08);
+        --blue: #60a5fa;
+        --blue-bg: rgba(96, 165, 250, 0.08);
+        --sidebar-w: 290px;
+        --topbar-h: 56px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--topbar-h) + 24px);
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        font-size: 15px;
+      }
+
+      /* ---- TOP BAR ---- */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--topbar-h);
+        background: rgba(10, 11, 16, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        z-index: 100;
+        gap: 16px;
+      }
+      .topbar .logo {
+        font-weight: 800;
+        font-size: 17px;
+        color: var(--heading);
+        white-space: nowrap;
+        letter-spacing: -0.3px;
+      }
+      .topbar .logo span {
+        background: linear-gradient(135deg, var(--accent), #a78bfa);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 6px;
+      }
+      .menu-btn:hover {
+        background: var(--surface2);
+      }
+      .menu-btn svg {
+        display: block;
+      }
+      .search-box {
+        flex: 1;
+        max-width: 400px;
+        position: relative;
+        margin-left: auto;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 8px 14px 8px 36px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .search-box input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+      .search-box svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+      .search-results {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        max-height: 360px;
+        overflow-y: auto;
+        display: none;
+        z-index: 200;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      }
+      .search-results.visible {
+        display: block;
+      }
+      .search-results .sr-item {
+        padding: 10px 16px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        transition: background 0.15s;
+      }
+      .search-results .sr-item:last-child {
+        border-bottom: none;
+      }
+      .search-results .sr-item:hover {
+        background: var(--surface2);
+      }
+      .search-results .sr-item .sr-section {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .search-results .sr-item mark {
+        background: rgba(124, 106, 239, 0.25);
+        color: var(--heading);
+        border-radius: 2px;
+        padding: 0 2px;
+      }
+
+      /* ---- SIDEBAR ---- */
+      .sidebar {
+        position: fixed;
+        top: var(--topbar-h);
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        overflow-y: auto;
+        padding: 20px 0;
+        z-index: 90;
+        transition: transform 0.3s ease;
+      }
+      .sidebar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .sidebar::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 4px;
+      }
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 89;
+        border: none;
+        cursor: pointer;
+      }
+      .nav-group {
+        margin-bottom: 4px;
+      }
+      .nav-group-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 8px 20px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--heading);
+        cursor: pointer;
+        user-select: none;
+        transition: background 0.15s;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        background: none;
+        border: none;
+        font-family: inherit;
+      }
+      .nav-group-title:hover {
+        background: var(--surface2);
+      }
+      .nav-group-title .arrow {
+        font-size: 10px;
+        transition: transform 0.2s;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+      .nav-group.collapsed .arrow {
+        transform: rotate(-90deg);
+      }
+      .nav-group.collapsed .nav-items {
+        display: none;
+      }
+      .nav-items a {
+        display: block;
+        padding: 5px 20px 5px 36px;
+        font-size: 13px;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.15s;
+        border-left: 2px solid transparent;
+      }
+      .nav-items a:hover {
+        color: var(--text);
+        background: var(--surface2);
+      }
+      .nav-items a.active {
+        color: var(--accent);
+        border-left-color: var(--accent);
+        background: var(--accent-glow);
+      }
+
+      /* ---- MAIN ---- */
+      .main {
+        margin-left: var(--sidebar-w);
+        margin-top: var(--topbar-h);
+        padding: 40px 48px 120px;
+        max-width: calc(100% - var(--sidebar-w));
+      }
+      .main > .content {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      /* ---- HERO ---- */
+      .hero {
+        text-align: center;
+        padding: 60px 20px 50px;
+        background: linear-gradient(
+          180deg,
+          rgba(124, 106, 239, 0.08) 0%,
+          transparent 100%
+        );
+        border-radius: 16px;
+        margin-bottom: 48px;
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 400px;
+        background: radial-gradient(
+          ellipse,
+          rgba(124, 106, 239, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero h1 {
+        font-size: 42px;
+        font-weight: 900;
+        color: var(--heading);
+        line-height: 1.15;
+        margin-bottom: 16px;
+        letter-spacing: -1px;
+        position: relative;
+      }
+      .hero h1 span {
+        background: linear-gradient(135deg, var(--accent), #c084fc);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero .sub {
+        font-size: 17px;
+        color: var(--text-muted);
+        max-width: 640px;
+        margin: 0 auto 24px;
+        position: relative;
+      }
+      .hero-badges {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+      .hero-badge .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      /* ---- SECTIONS ---- */
+      .part {
+        margin-bottom: 64px;
+      }
+      .part-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 32px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--border);
+      }
+      .part-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        background: var(--accent-glow);
+        border: 1px solid rgba(124, 106, 239, 0.3);
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+      }
+      .part-title {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--heading);
+        letter-spacing: -0.3px;
+      }
+      h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--heading);
+        margin: 40px 0 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--heading);
+        margin: 24px 0 10px;
+      }
+      p {
+        margin-bottom: 14px;
+      }
+      ul,
+      ol {
+        margin: 0 0 14px 24px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      strong {
+        color: var(--heading);
+      }
+      blockquote {
+        border-left: 3px solid var(--accent);
+        background: var(--surface2);
+        padding: 14px 20px;
+        margin: 16px 0;
+        border-radius: 0 8px 8px 0;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+      blockquote strong {
+        color: var(--text);
+      }
+      code {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+        color: var(--accent);
+      }
+
+      /* ---- TABLES ---- */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 16px 0 24px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      thead {
+        background: var(--surface2);
+      }
+      th {
+        padding: 12px 16px;
+        text-align: left;
+        font-weight: 700;
+        color: var(--heading);
+        border-bottom: 2px solid var(--border);
+        white-space: nowrap;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+      td {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: rgba(124, 106, 239, 0.03);
+      }
+
+      /* ---- BADGES ---- */
+      .badge {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .badge-green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .badge-yellow {
+        background: var(--yellow-bg);
+        color: var(--yellow);
+      }
+      .badge-red {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .badge-blue {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .badge-purple {
+        background: var(--purple-bg);
+        color: var(--purple);
+      }
+      .badge-accent {
+        background: var(--accent-glow);
+        color: var(--accent);
+      }
+
+      /* ---- CALLOUT BOXES ---- */
+      .callout {
+        padding: 16px 20px;
+        border-radius: 10px;
+        margin: 16px 0;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .callout-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+        line-height: 1.4;
+      }
+      .callout-info {
+        background: var(--accent-glow);
+        border: 1px solid rgba(124, 106, 239, 0.25);
+      }
+      .callout-warn {
+        background: var(--yellow-bg);
+        border: 1px solid rgba(251, 191, 36, 0.2);
+      }
+      .callout-success {
+        background: var(--green-bg);
+        border: 1px solid rgba(52, 211, 153, 0.2);
+      }
+
+      /* ---- EPOCH CARDS ---- */
+      .epoch-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .epoch-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          #c084fc,
+          var(--accent)
+        );
+      }
+      .epoch-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .epoch-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .epoch-timeline {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      .epoch-cost {
+        font-size: 13px;
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      /* ---- METRIC CARDS ---- */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .metric {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+      }
+      .metric-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--heading);
+        line-height: 1.2;
+      }
+      .metric-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* ---- FLOW DIAGRAM ---- */
+      .flow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0;
+        margin: 24px 0;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      .flow-step {
+        padding: 10px 16px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--text);
+        text-align: center;
+        max-width: 160px;
+      }
+      .flow-arrow {
+        color: var(--accent);
+        font-size: 18px;
+        padding: 0 8px;
+        flex-shrink: 0;
+      }
+
+      /* ---- TIMELINE ---- */
+      .timeline {
+        margin: 20px 0;
+      }
+      .tl-item {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 16px;
+        position: relative;
+      }
+      .tl-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+        margin-top: 6px;
+        position: relative;
+      }
+      .tl-item:not(:last-child) .tl-dot::after {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 5px;
+        width: 2px;
+        height: calc(100% + 10px);
+        background: var(--border);
+      }
+      .tl-content {
+        flex: 1;
+      }
+      .tl-title {
+        font-weight: 700;
+        color: var(--heading);
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      .tl-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      /* ---- BACK TO TOP ---- */
+      .back-top {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(124, 106, 239, 0.4);
+        z-index: 100;
+        transition: opacity 0.3s;
+      }
+      .back-top.visible {
+        display: flex;
+      }
+
+      /* ---- RESPONSIVE ---- */
+      @media (max-width: 1024px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .sidebar-overlay.open {
+          display: block;
+        }
+        .main {
+          margin-left: 0;
+          max-width: 100%;
+          padding: 32px 24px 100px;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+      }
+      @media (max-width: 600px) {
+        .main {
+          padding: 24px 16px 80px;
+        }
+        .part-title {
+          font-size: 20px;
+        }
+        .search-box {
+          max-width: 180px;
+        }
+        table {
+          font-size: 13px;
+        }
+        th,
+        td {
+          padding: 8px 10px;
+        }
+        .hero {
+          padding: 40px 16px 36px;
+        }
+        .hero h1 {
+          font-size: 26px;
+        }
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
+      }
+
+      /* ============================== */
+      /* ANIMATIONS & REVEALS           */
+      /* ============================== */
+
+      /* Scroll-triggered reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* Ensure nested animated elements inside .part still handle their own reveal timing */
+      .part.reveal.visible .reveal-stagger > *,
+      .part.reveal.visible .reveal-left,
+      .part.reveal.visible .reveal-scale,
+      .part.reveal.visible .reveal {
+        transition-delay: 0.15s;
+      }
+
+      /* Staggered children */
+      .reveal-stagger > * {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-stagger.visible > * {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-stagger.visible > *:nth-child(1) {
+        transition-delay: 0s;
+      }
+      .reveal-stagger.visible > *:nth-child(2) {
+        transition-delay: 0.08s;
+      }
+      .reveal-stagger.visible > *:nth-child(3) {
+        transition-delay: 0.16s;
+      }
+      .reveal-stagger.visible > *:nth-child(4) {
+        transition-delay: 0.24s;
+      }
+      .reveal-stagger.visible > *:nth-child(5) {
+        transition-delay: 0.32s;
+      }
+      .reveal-stagger.visible > *:nth-child(6) {
+        transition-delay: 0.4s;
+      }
+      .reveal-stagger.visible > *:nth-child(7) {
+        transition-delay: 0.48s;
+      }
+      .reveal-stagger.visible > *:nth-child(8) {
+        transition-delay: 0.56s;
+      }
+
+      /* Slide from left */
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition:
+          opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Scale up */
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.92);
+        transition:
+          opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-scale.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Scroll progress bar */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          #c084fc,
+          var(--green)
+        );
+        z-index: 200;
+        transition: width 0.1s linear;
+        box-shadow: 0 0 12px rgba(124, 106, 239, 0.5);
+      }
+
+      /* Hero shimmer */
+      @keyframes hero-shimmer {
+        0%,
+        100% {
+          opacity: 0.7;
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.15);
+        }
+      }
+      .hero::before {
+        animation: hero-shimmer 8s ease-in-out infinite;
+      }
+
+      /* Gradient border flow on epoch cards */
+      @keyframes gradient-flow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .epoch-card::before {
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          #c084fc,
+          var(--green),
+          var(--accent)
+        );
+        background-size: 300% 100%;
+        animation: gradient-flow 6s ease infinite;
+      }
+
+      /* Pulse for timeline dots */
+      @keyframes dot-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(124, 106, 239, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 8px rgba(124, 106, 239, 0);
+        }
+      }
+      .tl-dot {
+        animation: dot-pulse 3s ease-in-out infinite;
+      }
+
+      /* Badge subtle glow */
+      @keyframes badge-glow {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.2);
+        }
+      }
+      .hero-badge:hover {
+        animation: badge-glow 1.5s ease infinite;
+        border-color: var(--accent);
+        transform: translateY(-1px);
+        transition: all 0.3s ease;
+      }
+
+      /* Enhanced hover states */
+      .epoch-card {
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .epoch-card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 12px 40px rgba(124, 106, 239, 0.12),
+          0 0 0 1px rgba(124, 106, 239, 0.15);
+        border-color: rgba(124, 106, 239, 0.3);
+      }
+
+      .metric {
+        transition:
+          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .metric:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        border-color: rgba(124, 106, 239, 0.3);
+      }
+
+      .callout {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .callout:hover {
+        transform: translateX(4px);
+        box-shadow: -4px 0 20px rgba(124, 106, 239, 0.08);
+      }
+
+      .flow-step {
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .flow-step:hover {
+        transform: translateY(-2px) scale(1.03);
+        border-color: var(--accent);
+        box-shadow: 0 4px 16px rgba(124, 106, 239, 0.15);
+      }
+
+      /* Flow arrow bounce */
+      @keyframes arrow-bounce {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(3px);
+        }
+      }
+      .flow:hover .flow-arrow {
+        animation: arrow-bounce 0.8s ease infinite;
+      }
+
+      .table-wrap {
+        transition:
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .table-wrap:hover {
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        border-color: rgba(124, 106, 239, 0.2);
+      }
+
+      tbody tr {
+        transition: background 0.2s ease;
+      }
+
+      /* Part header underline grow */
+      .part-header {
+        position: relative;
+      }
+      .part-header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), #c084fc);
+        transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible .part-header::after,
+      .part-header:hover::after {
+        width: 100%;
+      }
+
+      /* Glassmorphism callout enhancement */
+      .callout-info {
+        backdrop-filter: blur(8px);
+        background: rgba(124, 106, 239, 0.06);
+      }
+      .callout-warn {
+        backdrop-filter: blur(8px);
+        background: rgba(251, 191, 36, 0.05);
+      }
+      .callout-success {
+        backdrop-filter: blur(8px);
+        background: rgba(52, 211, 153, 0.05);
+      }
+
+      /* Nav items enhanced */
+      .nav-items a {
+        transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .nav-items a.active {
+        background: linear-gradient(90deg, var(--accent-glow), transparent);
+        box-shadow: inset 3px 0 0 var(--accent);
+        border-left-color: transparent;
+      }
+      .nav-items a:hover {
+        padding-left: 40px;
+      }
+
+      /* Hero badge hover lift */
+      .hero-badge {
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+        cursor: default;
+      }
+      .hero-badge:hover {
+        box-shadow: 0 4px 16px rgba(124, 106, 239, 0.2);
+      }
+
+      /* Section counter animation */
+      .metric-value {
+        transition: transform 0.3s ease;
+      }
+      .metric:hover .metric-value {
+        transform: scale(1.08);
+      }
+
+      /* Endgame grid cards */
+      .endgame-card {
+        padding: 18px;
+        border-radius: 10px;
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease;
+      }
+      .endgame-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Feature grid layout */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 12px;
+      }
+      @media (max-width: 600px) {
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Smooth sidebar expand */
+      .nav-group .nav-items {
+        overflow: hidden;
+        max-height: 400px;
+        transition:
+          max-height 0.3s ease,
+          opacity 0.3s ease;
+        opacity: 1;
+      }
+      .nav-group.collapsed .nav-items {
+        max-height: 0;
+        opacity: 0;
+        display: block;
+      }
+
+      /* Back-to-top enhanced */
+      .back-top {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .back-top:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 28px rgba(124, 106, 239, 0.5);
+      }
+
+      /* Focus visible for a11y */
+      *:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <button
+        class="menu-btn"
+        onclick="toggleSidebar()"
+        aria-label="Toggle menu"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M3 12h18M3 6h18M3 18h18" />
+        </svg>
+      </button>
+      <div class="logo"><span>GEMMA</span> Omega Report</div>
+      <div class="search-box">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search report…"
+          autocomplete="off"
+        />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <button
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+      aria-label="Close sidebar"
+    ></button>
+    <nav class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Overview
+        </button>
+        <div class="nav-items">
+          <a href="#hero-section">The Vision</a>
+          <a href="#rating">Prior Plan Rating</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Epochs
+        </button>
+        <div class="nav-items">
+          <a href="#epoch-0">Epoch 0 — The Gem</a>
+          <a href="#epoch-1">Epoch 1 — Gem → SaaS</a>
+          <a href="#epoch-2">Epoch 2 — SaaS → Platform</a>
+          <a href="#epoch-3">Epoch 3 — Platform → Infra</a>
+          <a href="#epoch-4">Epoch 4 — Infra → Ecosystem</a>
+          <a href="#epoch-5">Epoch 5 — Silicon</a>
+        </div>
+      </div>
+      <div class="nav-group collapsed">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Growth Systems
+        </button>
+        <div class="nav-items">
+          <a href="#shareability">Shareability Architecture</a>
+          <a href="#toolbox">Toolbox Strategy</a>
+          <a href="#marketplace">GEMMA Marketplace</a>
+          <a href="#growth-loop">The Growth Loop</a>
+        </div>
+      </div>
+      <div class="nav-group collapsed">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Operations
+        </button>
+        <div class="nav-items">
+          <a href="#a-os-engine">A-OS Overview</a>
+          <a href="#talent-arch">Talent Architecture</a>
+          <a href="#gamification">Gamification (XP/HP)</a>
+          <a href="#agentic-loop">Agentic Fulfillment Loop</a>
+          <a href="#payout-engine">Payout Engine</a>
+        </div>
+      </div>
+      <div class="nav-group collapsed">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Developer Stack
+        </button>
+        <div class="nav-items">
+          <a href="#devstack-overview">Tool Replacement Map</a>
+          <a href="#gemma-forge">GEMMA Forge (IDE)</a>
+          <a href="#quest-board">Quest Board (PM)</a>
+          <a href="#agent-orchestration">Agent Orchestration</a>
+          <a href="#build-vs-buy">Build vs Buy</a>
+          <a href="#day-in-the-life">Day in the Life</a>
+        </div>
+      </div>
+      <div class="nav-group collapsed">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Platform
+        </button>
+        <div class="nav-items">
+          <a href="#cross-platform">Cross-Platform Apps</a>
+          <a href="#adobe-of-ai">The Adobe of AI</a>
+          <a href="#local-inference">Local Mini-GEMMA</a>
+        </div>
+      </div>
+      <div class="nav-group collapsed">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Culture &amp; Mission
+        </button>
+        <div class="nav-items">
+          <a href="#gemma-builds-gemma">GEMMA Builds GEMMA</a>
+          <a href="#accessibility">Accessibility Mission</a>
+          <a href="#humanity">Saving Humanity</a>
+        </div>
+      </div>
+      <div class="nav-group collapsed">
+        <button class="nav-group-title" onclick="toggleNav(this)">
+          <span class="arrow">▼</span> Showcase &amp; Strategy
+        </button>
+        <div class="nav-items">
+          <a href="#showcase">Showcase Website</a>
+          <a href="#tech-stack">Tech Stack & Pricing</a>
+          <a href="#decisions">Decision Log</a>
+          <a href="#risks">Risk Register</a>
+          <a href="#verification">Verification Gates</a>
+          <a href="#this-week">This Week</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <div class="content">
+        <!-- HERO -->
+        <div class="hero" id="hero-section">
+          <h1>The <span>GEMMA</span> Omega Report</h1>
+          <div class="sub">
+            From a free Google Gem to the Adobe of AI to saving humanity. The
+            definitive multi-decade business plan — every number verified, every
+            system designed, every epoch staged.
+          </div>
+          <div class="hero-badges">
+            <div class="hero-badge">
+              <div class="dot" style="background: var(--green)"></div>
+              Pricing Verified Feb 2026
+            </div>
+            <div class="hero-badge">
+              <div class="dot" style="background: var(--accent)"></div>
+              6 Epochs
+            </div>
+            <div class="hero-badge">
+              <div class="dot" style="background: var(--yellow)"></div>
+              20-Year Horizon
+            </div>
+            <div class="hero-badge">
+              <div class="dot" style="background: var(--purple)"></div>
+              Zero Training Data
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- PRIOR PLAN RATING -->
+        <!-- ============================================ -->
+        <div class="part" id="rating">
+          <div class="part-header">
+            <div class="part-num">0</div>
+            <div class="part-title">Prior Plan Rating</div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-value" style="color: var(--yellow)">7.2</div>
+              <div class="metric-label">Score / 10</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--green)">6</div>
+              <div class="metric-label">Strengths</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--red)">6</div>
+              <div class="metric-label">Weaknesses</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--accent)">All</div>
+              <div class="metric-label">Fixed in Omega</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Strength</th>
+                  <th>Weakness Fixed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Correct epoch sequencing</td>
+                  <td>Cost projections now verified (not training data)</td>
+                </tr>
+                <tr>
+                  <td>Toolbox strategy is novel</td>
+                  <td>Shareability now the primary growth engine</td>
+                </tr>
+                <tr>
+                  <td>"GEMMA builds GEMMA" recursion</td>
+                  <td>Showcase website now designed</td>
+                </tr>
+                <tr>
+                  <td>Accessibility mission preserved</td>
+                  <td>Real benchmarks added (conversion, ARR, competitors)</td>
+                </tr>
+                <tr>
+                  <td>Hardware vision staged correctly</td>
+                  <td>Silicon tape-out costs now verified ($300-700M)</td>
+                </tr>
+                <tr>
+                  <td>"This week" was actionable</td>
+                  <td>Marketplace + creator economy added</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- EPOCH 0 -->
+        <!-- ============================================ -->
+        <div class="part" id="epoch-0">
+          <div class="part-header">
+            <div class="part-num">E0</div>
+            <div class="part-title">The Gem — Now → Month 3</div>
+          </div>
+
+          <div class="epoch-card">
+            <div class="epoch-header">
+              <span class="epoch-label">Current State</span>
+              <span class="epoch-cost">Cost: $0/mo</span>
+            </div>
+            <p>
+              GEMMA lives as a Google Gem:
+              <code>SYSTEM_INSTRUCTIONS.md</code> (408 lines) in the
+              Instructions box + 3 Knowledge files. Zero cost. Zero
+              infrastructure.
+            </p>
+          </div>
+
+          <h3>Distribution Strategy</h3>
+          <p>
+            Share the Gem link across Reddit (r/ChatGPT, r/GoogleGemini,
+            r/AITools), X/Twitter, Product Hunt. Target:
+            <strong>first 500 users</strong> via the Lenny Rachitsky "First
+            1,000 Users" playbook — online communities + friend invites +
+            Product Hunt launch.
+          </p>
+
+          <h3>Signal Collection</h3>
+          <p>
+            Track which personas activate most, what domains users bring, which
+            τ levels cluster. This data drives Epoch 1 priorities.
+          </p>
+
+          <h3>Toolbox Seeds</h3>
+          <p>Build 3–5 standalone micro-tools on Vercel free tier:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>What It Does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prompt Polisher</strong></td>
+                  <td>Paste messy prompt → GEMMA-quality output</td>
+                </tr>
+                <tr>
+                  <td><strong>Decision Matrix</strong></td>
+                  <td>Describe decision → weighted comparison table</td>
+                </tr>
+                <tr>
+                  <td><strong>Explain Like I'm τ</strong></td>
+                  <td>Technical content + level → rewritten</td>
+                </tr>
+                <tr>
+                  <td><strong>Session Planner</strong></td>
+                  <td>Describe project → structured work plan</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Each tool has a <strong>"✨ Made with GEMMA"</strong> badge +
+            <strong>"Try GEMMA →"</strong> deep link.
+          </p>
+
+          <h3>Marketplace Prep</h3>
+          <p>
+            Begin designing Marketplace data model + creator onboarding flow —
+            using GEMMA itself.
+          </p>
+
+          <h3>A-OS Bootstrap</h3>
+          <div class="callout callout-info">
+            <div class="callout-icon">⚙️</div>
+            <div>
+              <p>
+                <strong
+                  >The operational nervous system installs from day
+                  zero.</strong
+                >
+                Founder circles defined (Taha + Hesam co-founders, Essam core
+                team). ADR schema initialized. Portrait baselines captured.
+                Flex-ROWE declared: 4-day week, anchor hours only, output-only
+                evaluation.
+              </p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <strong>First ADR:</strong> "ADR-0001: Adopt A-OS as internal
+              operating system." (Zimmermann et al.: ADRs reduce onboarding time
+              40–60%.)
+            </li>
+            <li>
+              <strong>Portrait baselines</strong> for all founders — velocity,
+              quality, collaboration, learning curve, autonomy ratio.
+            </li>
+            <li>
+              <strong>Gamification schema</strong> designed alongside
+              Marketplace wireframes.
+            </li>
+          </ul>
+          <p style="margin-top:12px; color:var(--text-secondary)">
+            → See <a href="#devstack-overview" style="color:#00d2ff">Developer Stack</a> for the full tool replacement architecture.
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- EPOCH 1 -->
+        <!-- ============================================ -->
+        <div class="part" id="epoch-1">
+          <div class="part-header">
+            <div class="part-num">E1</div>
+            <div class="part-title">Gem → SaaS — Months 3–12</div>
+          </div>
+
+          <div class="epoch-card">
+            <div class="epoch-header">
+              <span class="epoch-label">The Product</span>
+              <span class="epoch-cost">Infrastructure: ~$70/mo</span>
+              <span class="epoch-timeline">Target: $638K ARR by month 12</span>
+            </div>
+            <p>
+              Full SaaS with persistent memory, shareability, Toolbox,
+              Marketplace MVP, desktop alpha, mobile alpha, and local inference
+              proof-of-concept.
+            </p>
+          </div>
+
+          <h3 id="tech-stack">Tech Stack (Verified Feb 2026)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Choice</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Framework</td>
+                  <td>
+                    Next.js 16 (App Router, Turbopack, RSC, Server Actions)
+                  </td>
+                  <td>Free</td>
+                </tr>
+                <tr>
+                  <td>UI</td>
+                  <td>Tailwind CSS + shadcn/ui 3.8.4</td>
+                  <td>Free</td>
+                </tr>
+                <tr>
+                  <td>Auth</td>
+                  <td>Clerk (free 10K MAU; Pro $25/mo)</td>
+                  <td>$0–25/mo</td>
+                </tr>
+                <tr>
+                  <td>Database</td>
+                  <td>Supabase (Postgres + pgvector + Realtime)</td>
+                  <td>Pro $25/mo</td>
+                </tr>
+                <tr>
+                  <td>Payments</td>
+                  <td>Stripe (2.9% + $0.30/txn)</td>
+                  <td>Per-txn</td>
+                </tr>
+                <tr>
+                  <td>Hosting</td>
+                  <td>Vercel Pro</td>
+                  <td>$20/mo</td>
+                </tr>
+                <tr>
+                  <td>LLM (default)</td>
+                  <td>Gemini 2.5 Flash — $0.30 / $2.50 per MTok</td>
+                  <td>Variable</td>
+                </tr>
+                <tr>
+                  <td>LLM (complex)</td>
+                  <td>Gemini 2.5 Pro — $1.25–$2.50 / $10–$15 per MTok</td>
+                  <td>Variable</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Pricing Model (Hybrid)</h3>
+          <div class="callout callout-info">
+            <div class="callout-icon">💡</div>
+            <div>
+              <p>
+                <strong>Why hybrid?</strong> Metronome 2025 field research:
+                "Predictability, not price point, is the #1 barrier." Users
+                avoid AI features when they can't forecast spend.
+              </p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Price</th>
+                  <th>What You Get</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-green">Free</span></td>
+                  <td>$0</td>
+                  <td>
+                    50 interactions/day, all tools, mandatory "Made with GEMMA"
+                    badge
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-accent">Pro</span></td>
+                  <td>$19/mo</td>
+                  <td>
+                    500/day, badge control, Gemini 2.5 Pro, 30-day memory,
+                    custom sharing themes
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-purple">Team</span></td>
+                  <td>$49/user/mo</td>
+                  <td>
+                    Shared workspaces, team memory, admin, API access, custom
+                    domain
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Why $19:</strong> Targeting 6–8% conversion ("GREAT"
+            benchmark, Kyle Poyar / Lenny Rachitsky, 1,000+ products). Gross
+            margin ~78% with Flash as default.
+          </p>
+
+          <h3>Revenue Projections</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Milestone</th>
+                  <th>Free Users</th>
+                  <th>Paid</th>
+                  <th>Conversion</th>
+                  <th>MRR</th>
+                  <th>ARR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Month 6</td>
+                  <td>5,000</td>
+                  <td>300</td>
+                  <td>6%</td>
+                  <td>$5,700</td>
+                  <td>$68K</td>
+                </tr>
+                <tr>
+                  <td>Month 9</td>
+                  <td>15,000</td>
+                  <td>1,050</td>
+                  <td>7%</td>
+                  <td>$19,950</td>
+                  <td>$239K</td>
+                </tr>
+                <tr>
+                  <td>Month 12</td>
+                  <td>40,000</td>
+                  <td>2,800</td>
+                  <td>7%</td>
+                  <td>$53,200</td>
+                  <td>$638K</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-success">
+            <div class="callout-icon">📊</div>
+            <div>
+              <p>
+                <strong>Context:</strong> v0.dev hit $42M ARR. Replit: $2.8M →
+                $150M ARR in &lt;1 year. Lovable: $70M ARR. Cursor: $200M ARR.
+                AI-native startups reach $5–10M ARR faster than prior
+                generations.
+              </p>
+            </div>
+          </div>
+
+          <h3 id="growth-loop">The Growth Loop</h3>
+          <div class="flow">
+            <div class="flow-step">User creates artifact with GEMMA</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Branded OG preview + "Try it" link</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Shared on social / messaging</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Recipient sees preview</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Clicks "Try GEMMA"</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Lands with context pre-loaded</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color: var(--accent)">
+              New user creates → LOOP
+            </div>
+          </div>
+          <p>
+            <strong>Value Virality</strong> (Canva/Loom) +
+            <strong>Exposure Virality</strong> (Calendly). Hotmail: 2,300%
+            growth in 18 months. Turtl: 30–50% of leads from badge.
+            YouCanBook.me: $5M+ ARR from badges alone.
+          </p>
+
+          <h3>Also in Epoch 1</h3>
+          <ul>
+            <li>
+              <strong>Marketplace MVP:</strong> 10–20 community GEMMAs/tools,
+              80/20 split, creator-controlled pricing
+            </li>
+            <li>
+              <strong>Desktop alpha:</strong> Tauri v2 (~600KB bundle), system
+              tray, Ctrl+Shift+G hotkey, offline mode
+            </li>
+            <li>
+              <strong>Mobile alpha:</strong> Capacitor, voice-first, share
+              sheet, camera, push notifications
+            </li>
+            <li>
+              <strong>Local mini-GEMMA:</strong> Gemma 3 4B via Ollama (desktop)
+              / MediaPipe (mobile)
+            </li>
+            <li>
+              <strong>First hires:</strong> 2–3 people, all required to use
+              GEMMA as primary work tool
+            </li>
+          </ul>
+
+          <h3>A-OS Goes Live (Internal)</h3>
+          <div class="callout callout-success">
+            <div class="callout-icon">⚡</div>
+            <div>
+              <p>
+                <strong>Live Evaluation Sprints</strong> replace interviews.
+                <strong>XP/HP tracking</strong> in Supabase.
+                <strong>EVP Payout pipeline</strong> operational — same-day via
+                dopay (EGP) or Payoneer (USD).
+              </p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <strong>Egyptian talent arbitrage:</strong> 6.1% unemployment, 59%
+              youth ages 15–29 (Krafft et al., AUC 2026). World-class devs at
+              fraction of Bay Area costs.
+            </li>
+            <li>
+              <strong>No degree gate:</strong> Skills-based hiring. 27M+ hidden
+              workers screened out by degree requirements (Fuller et al.,
+              Harvard 2021).
+            </li>
+            <li>
+              <strong>Chronotype anchor hours:</strong> Cairo team: 12:00–15:00
+              EET. No 9am standups. (Facer-Childs et al., 2019: schedule
+              alignment improves performance.)
+            </li>
+            <li>
+              <strong>Work samples over interviews:</strong> Paid real tasks,
+              blind review, r=.54 validity (Schmidt & Hunter, 1998).
+            </li>
+          </ul>
+          <p style="margin-top:12px; color:var(--text-secondary)">
+            → See <a href="#gemma-forge" style="color:#6c63ff">GEMMA Forge</a> for how A-OS integrates with the development workflow.
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- EPOCH 2 -->
+        <!-- ============================================ -->
+        <div class="part" id="epoch-2">
+          <div class="part-header">
+            <div class="part-num">E2</div>
+            <div class="part-title">SaaS → Platform — Years 1–3</div>
+          </div>
+
+          <div class="epoch-card">
+            <div class="epoch-header">
+              <span class="epoch-label">The Platform</span>
+              <span class="epoch-timeline">Target: $8–12M ARR | Series A</span>
+            </div>
+            <p>
+              Domain expansion, GEMMA API, multi-model backend, Marketplace GA,
+              cross-platform stable, "GEMMA Creative Cloud" pricing, and the
+              "Make Your GEMMA and Sell It" creator toolkit.
+            </p>
+          </div>
+
+          <h3>Domain Expansion</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Use Case</th>
+                  <th>Persona</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Education</strong></td>
+                  <td>Adaptive tutor (τ auto-adjusts)</td>
+                  <td>LEARN</td>
+                </tr>
+                <tr>
+                  <td><strong>Life Coaching</strong></td>
+                  <td>Goals, habits, accountability</td>
+                  <td>EXPLORE</td>
+                </tr>
+                <tr>
+                  <td><strong>Game Design</strong></td>
+                  <td>Fiction, balancing, quest design</td>
+                  <td>BUILD</td>
+                </tr>
+                <tr>
+                  <td><strong>Research</strong></td>
+                  <td>Lit review, hypothesis, methodology</td>
+                  <td>τ=8+</td>
+                </tr>
+                <tr>
+                  <td><strong>Small Business</strong></td>
+                  <td>Marketing, pricing, service scripts</td>
+                  <td>SHIP</td>
+                </tr>
+                <tr>
+                  <td><strong>Therapy Companion</strong></td>
+                  <td>Journaling, CBT, crisis resources</td>
+                  <td>EXPLORE</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>GEMMA API</h3>
+          <p>
+            REST + WebSocket for third parties. Embeddable chat widget. $1.50 /
+            $7.50 per MTok (matching v0.dev's validated pricing). SDKs:
+            TypeScript, Python, React.
+          </p>
+
+          <h3>Multi-Model Backend</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Input / Output per MTok</th>
+                  <th>Used For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Gemini 2.5 Flash</td>
+                  <td>$0.30 / $2.50</td>
+                  <td>Default (cost optimization)</td>
+                </tr>
+                <tr>
+                  <td>Gemini 2.5 Pro</td>
+                  <td>$1.25–$2.50 / $10–$15</td>
+                  <td>Complex reasoning</td>
+                </tr>
+                <tr>
+                  <td>Claude Sonnet 4.5</td>
+                  <td>$3 / $15</td>
+                  <td>Narrative quality</td>
+                </tr>
+                <tr>
+                  <td>Claude Opus 4.6</td>
+                  <td>$5 / $25</td>
+                  <td>Premium tier only</td>
+                </tr>
+                <tr>
+                  <td>GPT-5.2</td>
+                  <td>$1.75 / $14</td>
+                  <td>Specialized tasks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Internal router picks optimal model per task. Pro users can
+            override.
+          </p>
+
+          <h3 id="adobe-of-ai">"GEMMA Creative Cloud" Pricing</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Price</th>
+                  <th>What</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Individual App</td>
+                  <td>$9–19/mo</td>
+                  <td>One specialized GEMMA</td>
+                </tr>
+                <tr>
+                  <td>All Apps</td>
+                  <td>$49/mo</td>
+                  <td>Full access to all first-party GEMMAs</td>
+                </tr>
+                <tr>
+                  <td>All Apps + Marketplace</td>
+                  <td>$79/mo</td>
+                  <td>Full access + Marketplace credits</td>
+                </tr>
+                <tr>
+                  <td>Student / Teacher</td>
+                  <td>60% discount</td>
+                  <td>All Apps at $19.60/mo</td>
+                </tr>
+                <tr>
+                  <td>Enterprise</td>
+                  <td>Custom</td>
+                  <td>SSO, data residency, fine-tuned models</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Also in Epoch 2</h3>
+          <ul>
+            <li>
+              <strong>Marketplace GA:</strong> 100+ listings, creator payouts
+              (Stripe Connect), analytics dashboard
+            </li>
+            <li>
+              <strong>"Make Your GEMMA":</strong> Visual agent builder, persona
+              editor, knowledge upload, pricing configurator
+            </li>
+            <li><strong>Desktop stable:</strong> Tauri v2, all platforms</li>
+            <li><strong>Mobile:</strong> App Store + Play Store</li>
+            <li><strong>Local sync:</strong> Offline → online seamless</li>
+            <li><strong>Team:</strong> 5+ hires, all dogfooding GEMMA</li>
+            <li>
+              <strong>Series A:</strong> ~$8M ARR → $80–120M valuation (10–15x
+              revenue, conservative vs LangChain's 78–104x)
+            </li>
+          </ul>
+
+          <h3>A-OS Powers the Platform</h3>
+          <ul>
+            <li>
+              <strong>Portrait Algorithm:</strong> EOF detects emerging stars
+              and struggling members — absolute measurement, not ranking.
+              (Chandola et al., 8,000+ citations.)
+            </li>
+            <li>
+              <strong>Agentic Loop at scale:</strong> AI TOFU → AI SOP → Human
+              execute → AI QA → Algorithm payout for every deliverable. (Amershi
+              et al., Human-AI Interaction Guidelines.)
+            </li>
+            <li>
+              <strong>A-OS product research:</strong> Begin conviction pricing
+              analysis. Replacement cost anchor: HR + PM + payroll = $100K →
+              A-OS at $40K = 60% savings.
+            </li>
+            <li>
+              <strong>Brand architecture:</strong> Gemini → Gems → Gemma → A-OS.
+              Coherent product family. (Aaker & Joachimsthaler, 1,403
+              citations.)
+            </li>
+          </ul>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- EPOCH 3 -->
+        <!-- ============================================ -->
+        <div class="part" id="epoch-3">
+          <div class="part-header">
+            <div class="part-num">E3</div>
+            <div class="part-title">Platform → Infrastructure — Years 3–7</div>
+          </div>
+
+          <div class="epoch-card">
+            <div class="epoch-header">
+              <span class="epoch-label">Infrastructure</span>
+              <span class="epoch-timeline"
+                >Target: $100–200M ARR | Series B + C</span
+              >
+            </div>
+            <p>
+              Enterprise, hardware partnerships, research lab, fine-tuning
+              pipeline, Marketplace at scale, GEMMA Foundation 501(c)(3).
+            </p>
+          </div>
+
+          <h3>Key Milestones</h3>
+          <ul>
+            <li>
+              <strong>Enterprise:</strong> On-premise, SSO, SCIM, audit logs,
+              data residency. $100–500/user/mo.
+            </li>
+            <li>
+              <strong>Hardware Lite:</strong> Smart display partnership (OEM),
+              voice-first, elderly/kids target.
+            </li>
+            <li>
+              <strong>Research Lab:</strong> 5–10 researchers, 8–16x H100 SXM
+              (~$15–50K/mo at $2.39–$6.16/hr verified), or Vera Rubin/VR200 (2H
+              2026, 50 petaflops).
+            </li>
+            <li>
+              <strong>Fine-Tuning:</strong> $4/M tokens training cost.
+              GEMMA-EDU, GEMMA-BIZ, GEMMA-HEALTH.
+            </li>
+            <li>
+              <strong>Marketplace:</strong> 1,000+ listings, creator payouts
+              program.
+            </li>
+            <li>
+              <strong>Foundation:</strong> 501(c)(3), 1% of revenue to
+              underserved communities.
+            </li>
+            <li><strong>Team:</strong> 50+ employees, all using GEMMA.</li>
+            <li>
+              <strong>Series B:</strong> $50–100M at ~$30M ARR.
+              <strong>Series C:</strong> $150–300M at ~$100M ARR.
+            </li>
+          </ul>
+
+          <h3>A-OS Ultra-Premium Product Launch</h3>
+          <div class="callout callout-info">
+            <div class="callout-icon">💎</div>
+            <div>
+              <p>
+                <strong
+                  >A-OS goes to market as ultra-premium B2B SaaS
+                  ($25K–100K/year).</strong
+                >
+                Replaces HR software + PM tools + payroll + performance reviews.
+                One system. One source of truth. AI-powered. Battle-tested for
+                3+ years internally.
+              </p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <strong>Multi-tenant engine:</strong> Isolated A-OS instances per
+              customer with own ADRs, Portraits, quest board, payout config.
+            </li>
+            <li>
+              <strong>FAANG Audit as sales weapon:</strong> "Here's what
+              Google/Meta/Amazon do wrong. Here's the research. Here's A-OS."
+              (Scullen et al.: stack ranking reduces collaboration 15–20%.)
+            </li>
+            <li>
+              <strong>Brand architecture realized:</strong> Gemini → Gems →
+              Gemma → A-OS. (Keller, 2014: brand architecture strategies, 131
+              citations.)
+            </li>
+          </ul>
+          <p style="margin-top:12px; color:var(--text-secondary)">
+            → See <a href="#build-vs-buy" style="color:#fb923c">Build vs Buy</a> for the full product strategy and <a href="#day-in-the-life" style="color:#22c55e">Day in the Life</a> for what this looks like in practice.
+          </p>
+          <div class="callout callout-success">
+            <div class="callout-icon">📈</div>
+            <div>
+              <p>
+                <strong>Context:</strong> Vercel hit $200M ARR by year 9. Cursor
+                hit $200M in ~2 years. Replit: $2.8M → $150M in &lt;1 year.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- EPOCH 4 -->
+        <!-- ============================================ -->
+        <div class="part" id="epoch-4">
+          <div class="part-header">
+            <div class="part-num">E4</div>
+            <div class="part-title">
+              Infrastructure → Ecosystem — Years 7–12
+            </div>
+          </div>
+
+          <div class="epoch-card">
+            <div class="epoch-header">
+              <span class="epoch-label">Ecosystem</span>
+              <span class="epoch-timeline">Target: $500M–1B ARR | IPO</span>
+            </div>
+            <p>
+              GEMMA OS (meta-layer), open-source personality engine, "Adobe of
+              AI" solidified, acquisitions, Marketplace as world's largest AI
+              agent store.
+            </p>
+          </div>
+
+          <h3>GEMMA OS</h3>
+          <p>
+            The operating system for personal AI. Integrates with every app,
+            device, and service. Continuous learning with consent + privacy.
+            Connects your tax situation, fitness goals, business metrics, kids'
+            schedules.
+          </p>
+          <blockquote>
+            <strong>"GEMMA is not a product. GEMMA is an experience."</strong>
+          </blockquote>
+
+          <h3>Open Source Strategy</h3>
+          <p>
+            Open-source the core personality/adaptation engine. Developer
+            community becomes the sales force — exactly what happened with
+            Vercel/Next.js: "The open source community became their sales force
+            when the AI moment arrived."
+          </p>
+
+          <h3>The Adobe Parallel</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Adobe ($21B ARR)</th>
+                  <th>GEMMA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Photoshop</td>
+                  <td>GEMMA-CREATE</td>
+                </tr>
+                <tr>
+                  <td>Premiere</td>
+                  <td>GEMMA-MEDIA</td>
+                </tr>
+                <tr>
+                  <td>Acrobat</td>
+                  <td>GEMMA-DOC</td>
+                </tr>
+                <tr>
+                  <td>After Effects</td>
+                  <td>GEMMA-BUILD</td>
+                </tr>
+                <tr>
+                  <td>Creative Cloud</td>
+                  <td>GEMMA Platform</td>
+                </tr>
+                <tr>
+                  <td>Adobe Stock (25K+ plugins)</td>
+                  <td>GEMMA Marketplace (10K+ agents/tools)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Adobe owns every creative workflow. GEMMA owns every
+            <em>thinking</em> workflow.
+          </p>
+
+          <h3>Energy Sovereignty Spinoff</h3>
+          <div class="callout callout-warn">
+            <div class="callout-icon">⚡</div>
+            <div>
+              <p>
+                <strong
+                  >GEMMA's AI expertise applied to the world's hardest energy
+                  problems.</strong
+                >
+              </p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <strong>AI-controlled fusion reactors:</strong> Plasma confinement
+              optimization, proton-boron fusion control. ("WEST tokamak AI
+              control," 2024. "Deep RL fusion design," arXiv 2024.)
+            </li>
+            <li>
+              <strong>AI battery management chips:</strong> Custom silicon for
+              battery health prediction, smart grid optimization. ("AI-powered
+              energy management," 2025.)
+            </li>
+            <li>
+              <strong>Solar + grid integration:</strong> AI-driven demand
+              forecasting, storage allocation, grid balancing.
+            </li>
+          </ul>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- EPOCH 5 -->
+        <!-- ============================================ -->
+        <div class="part" id="epoch-5">
+          <div class="part-header">
+            <div class="part-num">E5</div>
+            <div class="part-title">Silicon Sovereignty — Years 12–20</div>
+          </div>
+
+          <div class="epoch-card">
+            <div class="epoch-header">
+              <span class="epoch-label">Silicon</span>
+              <span class="epoch-timeline">$10B+ company play</span>
+            </div>
+            <p>
+              FPGA → ASIC partnership → First GEMMA chip → Second-gen chip.
+              Inference-optimized, not training.
+            </p>
+          </div>
+
+          <h3>Verified Costs</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Process</th>
+                  <th>Tape-Out Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>5nm full custom</td>
+                  <td><span class="badge badge-yellow">$300–500M</span></td>
+                </tr>
+                <tr>
+                  <td>3nm full custom</td>
+                  <td><span class="badge badge-red">$500–700M</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Context:</strong> Groq raised &gt;$3B, valued at $6.9B.
+            NVIDIA acquisition attempt ~$20B. This requires $1B+ revenue.
+          </p>
+
+          <h3>The Path</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Years 12–14: FPGA Optimization</div>
+                <div class="tl-desc">
+                  Partner with Xilinx/AMD. Build custom inference
+                  configurations.
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Years 14–16: ASIC Design</div>
+                <div class="tl-desc">
+                  Hire ex-Google TPU / ex-NVIDIA architects. Partner with TSMC.
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Years 16–18: First GEMMA Chip</div>
+                <div class="tl-desc">
+                  Inference-optimized. 10–50x cost reduction vs. GPUs.
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Years 18–20: Second-Gen Chip</div>
+                <div class="tl-desc">
+                  GEMMA-workload-specific: personality inference, long-context
+                  memory, multi-modal.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>GEMMA Saves the World (E5 Endgame)</h3>
+          <div class="feature-grid reveal-stagger">
+            <div
+              class="endgame-card"
+              style="
+                background: var(--green-bg);
+                border: 1px solid rgba(52, 211, 153, 0.2);
+              "
+            >
+              <h4 style="color: var(--green); margin-top: 0">
+                🏫 Education Infrastructure
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                GEMMA-funded schools & universities. AI tutors on $50 phones.
+                Community centers for the unconnected.
+              </p>
+            </div>
+            <div
+              class="endgame-card"
+              style="
+                background: var(--purple-bg);
+                border: 1px solid rgba(167, 139, 250, 0.2);
+              "
+            >
+              <h4 style="color: var(--purple); margin-top: 0">
+                💰 UBI Catalyst
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                Fund & advocate for Universal Basic Income. Force governments to
+                implement UBI by proving automation creates abundance.
+              </p>
+            </div>
+            <div
+              class="endgame-card"
+              style="
+                background: var(--orange-bg);
+                border: 1px solid rgba(251, 146, 60, 0.2);
+              "
+            >
+              <h4 style="color: var(--orange); margin-top: 0">
+                ⚡ Energy Sovereignty
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                AI-controlled fusion reactors, battery management chips, solar +
+                grid optimization. Clean energy powered by GEMMA's AI.
+              </p>
+            </div>
+            <div
+              class="endgame-card"
+              style="
+                background: var(--blue-bg);
+                border: 1px solid rgba(96, 165, 250, 0.2);
+              "
+            >
+              <h4 style="color: var(--blue); margin-top: 0">
+                🌍 Reach Everyone
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                GEMMA at τ=1, voice input, cheapest device, every language. "If
+                one person on Earth can't access this, we haven't finished."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SHAREABILITY -->
+        <!-- ============================================ -->
+        <div class="part" id="shareability">
+          <div class="part-header">
+            <div class="part-num">S</div>
+            <div class="part-title">Shareability Architecture</div>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-icon">🔑</div>
+            <div>
+              <p>
+                <strong>The most critical system in the entire plan.</strong>
+                Every prior version missed it. This is how GEMMA grows.
+              </p>
+            </div>
+          </div>
+
+          <h3>Every Creation Gets a Share Card</h3>
+          <ol>
+            <li>
+              <strong>Unique URL:</strong> <code>gemma.app/s/{shortId}</code>
+            </li>
+            <li>
+              <strong>Dynamic OG image</strong> (1200×630px) via Next.js 16
+              <code>ImageResponse</code> from <code>next/og</code>
+            </li>
+            <li>
+              <strong>OG metadata:</strong> title, description, image —
+              beautiful on every platform
+            </li>
+            <li>
+              <strong>"Try it yourself →" button</strong> → deep-links into
+              GEMMA with context pre-loaded
+            </li>
+          </ol>
+
+          <h3>Deep Linking</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Implementation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Web</td>
+                  <td><code>gemma.app/chat?context={id}</code></td>
+                </tr>
+                <tr>
+                  <td>iOS</td>
+                  <td>
+                    Universal Links
+                    (<code>.well-known/apple-app-site-association</code>)
+                  </td>
+                </tr>
+                <tr>
+                  <td>Android</td>
+                  <td>App Links (<code>.well-known/assetlinks.json</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>"Made with GEMMA" Badge</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Badge Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-green">Free</span></td>
+                  <td>
+                    Mandatory. Attractive, not annoying. Links to context-aware
+                    landing page.
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-accent">Pro</span></td>
+                  <td>Customizable or removable.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-purple">Team</span></td>
+                  <td>Full white-label. Custom domain (CNAME).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Sprinto:</strong> 80–90% badge retention, 10x exposure.
+            <strong>Turtl:</strong> 30–50% of all leads from badge.
+            <strong>Hotmail:</strong> 2,300% growth in 18 months.
+          </p>
+
+          <h3>Content Provenance — C2PA v2.3</h3>
+          <p>
+            Cryptographic metadata in all GEMMA outputs. 500+ companies support
+            C2PA (Adobe, Microsoft, Google, BBC). Can't be removed like a
+            watermark.
+          </p>
+
+          <h3>Sharing Analytics</h3>
+          <p>
+            View counts, "Try it yourself" clicks, referral credits (Dropbox
+            model — share → conversion → credit toward subscription).
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TOOLBOX -->
+        <!-- ============================================ -->
+        <div class="part" id="toolbox">
+          <div class="part-header">
+            <div class="part-num">T</div>
+            <div class="part-title">The Toolbox Strategy</div>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">
+                  Phase 1: Individual Tools, Free (Epoch 0–1)
+                </div>
+                <div class="tl-desc">
+                  5–10 standalone micro-tools with own SEO and OG images. Zero
+                  barrier. Top-of-funnel.
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Phase 2: Bundled Dashboard (Epoch 1)</div>
+                <div class="tl-desc">
+                  Unified authenticated workspace. Free with limits + mandatory
+                  badge. Pro for more.
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Phase 3: GEMMA Premium (Epoch 1–2)</div>
+                <div class="tl-desc">
+                  Full adaptive personality is the premium. Tools are appetizer;
+                  GEMMA is the main course. The Slack model.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- MARKETPLACE -->
+        <!-- ============================================ -->
+        <div class="part" id="marketplace">
+          <div class="part-header">
+            <div class="part-num">M</div>
+            <div class="part-title">
+              GEMMA Marketplace — "Make Your GEMMA and Sell It"
+            </div>
+          </div>
+
+          <p>
+            Modeled on <strong>Unity Asset Store</strong> (2,700+ publishers,
+            $200M+ payouts), <strong>Unreal Marketplace</strong>, and
+            <strong>Roll20 Marketplace</strong> (70/30 split).
+          </p>
+
+          <h3>What Creators Build & Sell</h3>
+          <ul>
+            <li>
+              <strong>Custom GEMMAs</strong> — domain-specific agents with own
+              personality, knowledge, tools, rules
+            </li>
+            <li>
+              <strong>Toolbox modules</strong> — specialized workflow tools
+            </li>
+            <li>
+              <strong>Knowledge packs</strong> — curated datasets, research
+              compilations
+            </li>
+            <li>
+              <strong>Persona configs</strong> — industry-specific personality
+              setups
+            </li>
+            <li>
+              <strong>Templates</strong> — pre-built workflows, session plans,
+              decision frameworks
+            </li>
+          </ul>
+
+          <h3>Creator-Controlled Pricing</h3>
+          <p>
+            Creators set: subscription (monthly/yearly), one-time purchase, free
+            with tip, custom rate limits, free trial duration, badge branding.
+          </p>
+
+          <h3>Revenue Split</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Creator Type</th>
+                  <th>Split</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Individual</td>
+                  <td>
+                    <span class="badge badge-green">80/20</span>
+                    (creator/platform)
+                  </td>
+                </tr>
+                <tr>
+                  <td>Enterprise Publisher</td>
+                  <td>
+                    <span class="badge badge-accent">70/30</span> (negotiated)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            More generous than App Store (70/30). Matches Gumroad/Lemon Squeezy
+            indie-friendly rates.
+          </p>
+
+          <h3>Quality Tiers</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-purple">Featured</span></td>
+                  <td>Curated spotlight by GEMMA team</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-accent">Verified</span></td>
+                  <td>GEMMA team reviewed and approved</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-blue">Community</span></td>
+                  <td>Self-published with ratings</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The Flywheel</h3>
+          <div class="flow">
+            <div class="flow-step">More creators</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">More listings</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">More users discover GEMMA</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Users become creators</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color: var(--accent)">
+              LOOP
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- A-OS OPERATIONS ENGINE -->
+        <!-- ============================================ -->
+        <div class="part" id="a-os-engine">
+          <div class="part-header">
+            <div
+              class="part-num"
+              style="
+                background: var(--orange-bg);
+                border-color: rgba(251, 146, 60, 0.3);
+                color: var(--orange);
+              "
+            >
+              OS
+            </div>
+            <div class="part-title">A-OS Operations Engine</div>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-icon">🧠</div>
+            <div>
+              <p>
+                <strong
+                  >A-OS is the operating system that powers GEMMA the company.
+                  Later, it becomes the OS companies pay to use.</strong
+                >
+                Internal from E0. Product from E3. Inseparable from GEMMA.
+              </p>
+            </div>
+          </div>
+
+          <h3 id="talent-arch">Talent Architecture</h3>
+          <p>
+            No resumes. No leetcode. No whiteboard theater. Candidates get
+            <strong>paid real tasks</strong> from the actual backlog + GEMMA
+            access. Blind review by 2 team members.
+          </p>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-value" style="color: var(--green)">r=.54</div>
+              <div class="metric-label">Work Sample Validity</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--red)">r=.38</div>
+              <div class="metric-label">Interview Validity</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--yellow)">27M+</div>
+              <div class="metric-label">Hidden Workers (US)</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--accent)">$0</div>
+              <div class="metric-label">Degree Required</div>
+            </div>
+          </div>
+          <p>
+            <em
+              >Schmidt & Hunter (1998), Fuller et al. (Harvard, 2021),
+              Opportunity@Work STARs.</em
+            >
+          </p>
+
+          <h3 id="gamification">Gamification (XP / HP)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Measures</th>
+                  <th>Visibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>XP</strong></td>
+                  <td>Quest completion, quality, peer recognition</td>
+                  <td>
+                    <span class="badge badge-green">Public</span> — reputation &
+                    bonus
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>HP</strong></td>
+                  <td>Workload balance, rest, burnout indicators</td>
+                  <td>
+                    <span class="badge badge-red">Private</span> — you + lead
+                    only
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>Title</th>
+                  <th>XP</th>
+                  <th>Unlocks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1–5</td>
+                  <td>Apprentice</td>
+                  <td>0–2K</td>
+                  <td>Standard quests, mentorship</td>
+                </tr>
+                <tr>
+                  <td>6–10</td>
+                  <td>Journeyman</td>
+                  <td>2K–8K</td>
+                  <td>Complex quests, peer review</td>
+                </tr>
+                <tr>
+                  <td>11–15</td>
+                  <td>Expert</td>
+                  <td>8K–20K</td>
+                  <td>Quest creation, architecture</td>
+                </tr>
+                <tr>
+                  <td>16–20</td>
+                  <td>Master</td>
+                  <td>20K–50K</td>
+                  <td>Strategic quests, hiring</td>
+                </tr>
+                <tr>
+                  <td>21+</td>
+                  <td>Sovereign</td>
+                  <td>50K+</td>
+                  <td>Company-wide, equity events</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <em
+              >5% monthly decay on inactive XP. Hamari et al. (systematic
+              review), Sailer et al. (2017).</em
+            >
+          </p>
+
+          <h3 id="agentic-loop">The 5-Step Agentic Fulfillment Loop</h3>
+          <div class="flow">
+            <div class="flow-step">
+              AI TOFU<br /><small>Scan & brief</small>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              AI SOP<br /><small>Plan & criteria</small>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color: var(--green)">
+              Human Execute<br /><small>Judgment & creativity</small>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">AI QA<br /><small>Review vs DoD</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color: var(--accent)">
+              Algorithm Payout<br /><small>EVP → same-day</small>
+            </div>
+          </div>
+          <p>
+            Humans do the irreplaceable part (Step 3). AI does everything else.
+            <em>Amershi et al. (CHI, 2019).</em>
+          </p>
+
+          <h3 id="payout-engine">EVP Payout Engine</h3>
+          <div class="flow">
+            <div class="flow-step">Quest completed</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">AI QA verification</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Portrait multiplier</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Finance review</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color: var(--green)">
+              Same-day payout
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>Use Case</th>
+                  <th>Speed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>dopay</strong></td>
+                  <td>Egyptian team, EGP wallets</td>
+                  <td><span class="badge badge-green">Same-day</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Payoneer</strong></td>
+                  <td>International, USD</td>
+                  <td><span class="badge badge-yellow">1–2 days</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Elevate</strong></td>
+                  <td>US payroll + benefits</td>
+                  <td><span class="badge badge-blue">Standard cycle</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Stripe Connect</strong></td>
+                  <td>Marketplace creators</td>
+                  <td><span class="badge badge-accent">Instant</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <em
+              >Netemeyer et al.: same-day pay access increases retention
+              25–40%.</em
+            >
+          </p>
+
+          <h3>Flex-ROWE & Anchor Hours</h3>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-value" style="color: var(--green)">4</div>
+              <div class="metric-label">Day Work Week</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--accent)">35%</div>
+              <div class="metric-label">Revenue Increase</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--green)">-57%</div>
+              <div class="metric-label">Resignations</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--yellow)">-65%</div>
+              <div class="metric-label">Sick Days</div>
+            </div>
+          </div>
+          <p>
+            Results-Only Work Environment. Output only, never hours. No
+            monitoring software. Chronotype-aware anchor windows.
+            <em
+              >Moen & Kelly (2010), Autonomy Research (2023, 61 companies, zero
+              reversions).</em
+            >
+          </p>
+
+          <h3>FAANG Anti-Patterns We Replace</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>FAANG Does</th>
+                  <th>A-OS Does</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Stack ranking</td>
+                  <td>Portrait Algorithm (absolute)</td>
+                  <td>Scullen: -15–20% collaboration</td>
+                </tr>
+                <tr>
+                  <td>Leetcode interviews</td>
+                  <td>Live Evaluation Sprints</td>
+                  <td>Schmidt & Hunter: r=.54 vs r=.38</td>
+                </tr>
+                <tr>
+                  <td>PIP theater</td>
+                  <td>90-day transparent support</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Open plan offices</td>
+                  <td>Remote-default + quiet rooms</td>
+                  <td>Bernstein & Turban: -70% face-to-face</td>
+                </tr>
+                <tr>
+                  <td>Degree requirements</td>
+                  <td>Skills-based, no gate</td>
+                  <td>Fuller (Harvard): 27M+ hidden workers</td>
+                </tr>
+                <tr>
+                  <td>Annual reviews</td>
+                  <td>Continuous Portrait + quarterly</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Full operational details: <code>A_OS_VAULT.md</code></p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- A-OS DEVELOPER STACK -->
+        <!-- ============================================ -->
+        <div class="part" id="devstack-overview">
+          <div class="part-header">
+            <div
+              class="part-num"
+              style="
+                background: rgba(0, 210, 255, 0.08);
+                border-color: rgba(0, 210, 255, 0.3);
+                color: #00d2ff;
+              "
+            >
+              ⚡
+            </div>
+            <div class="part-title">A-OS Developer Stack</div>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-icon">💡</div>
+            <div>
+              <p>
+                <strong>A-OS doesn't add another tool to your stack. It IS the stack.</strong>
+                Every SaaS tool your startup pays for was designed for a world
+                without AI. A-OS replaces the entire toolchain — not tool by
+                tool, but as one unified agentic operating system.
+              </p>
+            </div>
+          </div>
+
+          <h3>The Problem: SaaS Sprawl</h3>
+          <p>
+            A modern 20-person startup runs <strong>8–15 SaaS tools</strong>. Each
+            is a silo. Each has its own data model. No tool knows about the others.
+            Developers spend <strong>41% of their time on non-coding activities</strong>
+            (GitHub Octoverse 2024) and switch tools <strong>30+ times/day</strong> —
+            each switch costing 23 minutes of refocus time (Mark et al., 2008).
+          </p>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-value" style="color: var(--accent)">$150K+</div>
+              <div class="metric-label">Annual SaaS Cost (20 ppl)</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--orange)">41%</div>
+              <div class="metric-label">Dev Time Lost to Non-Coding</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--purple)">30+</div>
+              <div class="metric-label">Tool Switches / Day</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color: var(--green)">23 min</div>
+              <div class="metric-label">Refocus Time per Switch</div>
+            </div>
+          </div>
+
+          <h3>Full Tool Replacement Map</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Traditional Tool</th>
+                  <th>A-OS Replacement</th>
+                  <th>Strategy</th>
+                  <th>Epoch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Jira / Linear</td>
+                  <td><strong>Quest Board</strong> + ADR System + XP/HP + EVP Payout</td>
+                  <td><span style="color:var(--green)">Build</span></td>
+                  <td>E0-E1</td>
+                </tr>
+                <tr>
+                  <td>VS Code / Cursor</td>
+                  <td><strong>GEMMA Forge</strong> — agentic IDE, multi-model, agent army</td>
+                  <td><span style="color:var(--orange)">Hybrid</span></td>
+                  <td>E1-E2</td>
+                </tr>
+                <tr>
+                  <td>Slack / Teams</td>
+                  <td><strong>GEMMA Pulse</strong> — async-first, context-aware, AI digest</td>
+                  <td><span style="color:var(--orange)">Hybrid</span></td>
+                  <td>E0→E2</td>
+                </tr>
+                <tr>
+                  <td>GitHub</td>
+                  <td>Git stays. A-OS wraps: auto-PR, auto-review, Quest→Deploy pipeline</td>
+                  <td><span style="color:var(--purple)">API</span></td>
+                  <td>E0</td>
+                </tr>
+                <tr>
+                  <td>Notion / Confluence</td>
+                  <td><strong>ADR Knowledge Graph</strong> — auto-generated, version-controlled</td>
+                  <td><span style="color:var(--green)">Build</span></td>
+                  <td>E1</td>
+                </tr>
+                <tr>
+                  <td>Figma</td>
+                  <td><strong>GEMMA-Design</strong> agent (prompt → wireframe → code)</td>
+                  <td><span style="color:var(--purple)">API</span></td>
+                  <td>E2</td>
+                </tr>
+                <tr>
+                  <td>BambooHR / Workday</td>
+                  <td><strong>Portrait Algorithm</strong> + Talent Architecture</td>
+                  <td><span style="color:var(--green)">Build</span></td>
+                  <td>E0</td>
+                </tr>
+                <tr>
+                  <td>Gusto / Rippling</td>
+                  <td><strong>EVP Payout Engine</strong> — algorithmic, same-day, multi-rail</td>
+                  <td><span style="color:var(--green)">Build</span></td>
+                  <td>E0-E1</td>
+                </tr>
+                <tr>
+                  <td>Lattice / 15Five</td>
+                  <td><strong>Portrait Algorithm</strong> — continuous, no reviews, objective</td>
+                  <td><span style="color:var(--green)">Build</span></td>
+                  <td>E0</td>
+                </tr>
+                <tr>
+                  <td>Vercel / AWS</td>
+                  <td><strong>GEMMA Deploy</strong> — agent-managed CI/CD + hosting</td>
+                  <td><span style="color:var(--purple)">API</span></td>
+                  <td>E1</td>
+                </tr>
+                <tr>
+                  <td>Datadog / Sentry</td>
+                  <td><strong>GEMMA Sentinel</strong> — AI observability, auto-fix</td>
+                  <td><span style="color:var(--orange)">Hybrid</span></td>
+                  <td>E1-E2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GEMMA FORGE -->
+        <div class="part" id="gemma-forge">
+          <div class="part-header">
+            <div
+              class="part-num"
+              style="
+                background: rgba(108, 99, 255, 0.08);
+                border-color: rgba(108, 99, 255, 0.3);
+                color: #6c63ff;
+              "
+            >
+              🔨
+            </div>
+            <div class="part-title">GEMMA Forge — The Agentic IDE</div>
+          </div>
+
+          <div class="callout callout-warn">
+            <div class="callout-icon">🔥</div>
+            <div>
+              <p>
+                <strong>Not a code editor. A command center.</strong>
+                You talk to one orchestrator. It spawns 100+ specialist agents.
+                They use different models for different tasks. Code is the output,
+                not the interface. Gone are the days of staring at code.
+              </p>
+            </div>
+          </div>
+
+          <h3>The Paradigm Shift</h3>
+          <div class="flow">
+            <div class="flow-step" style="border-color: var(--text-muted)">Traditional: Developer writes code line by line</div>
+          </div>
+          <div style="text-align:center; padding:8px 0; font-size:1.5rem; color:var(--accent)">↓ becomes ↓</div>
+          <div class="flow">
+            <div class="flow-step">Developer describes intent</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Orchestrator plans</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">100 agents execute</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color: var(--green)">Notification: "Done."</div>
+          </div>
+
+          <h3>Multi-Model Agent Army</h3>
+          <p>
+            Each agent routes to the <strong>optimal model</strong> for its task.
+            No single model does everything best. The orchestrator picks the right
+            brain for the right job:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Agent Role</th>
+                  <th>Primary Model</th>
+                  <th>Why This Model</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>🧠 Architecture & Planning</td>
+                  <td>Claude Opus</td>
+                  <td>Deepest reasoning, long-context analysis</td>
+                </tr>
+                <tr>
+                  <td>⚡ Bulk Code Generation</td>
+                  <td>Codex (codex-1)</td>
+                  <td>Async sandbox, auto-tests, parallel tasks</td>
+                </tr>
+                <tr>
+                  <td>🎨 Design & Visual</td>
+                  <td>Image Models</td>
+                  <td>Concept art, wireframes, logos, UI mockups</td>
+                </tr>
+                <tr>
+                  <td>💎 Speed Tasks</td>
+                  <td>Gemini Flash</td>
+                  <td>Sub-second latency for small operations</td>
+                </tr>
+                <tr>
+                  <td>🔍 QA & Security</td>
+                  <td>Claude Opus / o3</td>
+                  <td>Highest accuracy for bugs and vulnerabilities</td>
+                </tr>
+                <tr>
+                  <td>📝 Documentation</td>
+                  <td>Gemini Pro</td>
+                  <td>Long-context synthesis, multimodal</td>
+                </tr>
+                <tr>
+                  <td>🔒 Private / Offline</td>
+                  <td>Gemma 3 (local)</td>
+                  <td>Zero cost, zero latency, full privacy</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>How "Make Me a Website" Actually Works</h3>
+          <p>You say: <em>"Build a complete e-commerce storefront."</em></p>
+          <div class="flow">
+            <div class="flow-step">Orchestrator decomposes → 12 sub-tasks</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">12 agents spawn in parallel</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Each agent picks optimal model</div>
+          </div>
+          <div class="flow">
+            <div class="flow-step">Agents work simultaneously</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Orchestrator resolves conflicts</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color:var(--green)">"47 components, 23 APIs, 189 tests. Done."</div>
+          </div>
+          <p>
+            You spent <strong>0 minutes coding</strong>. You review, adjust
+            ("make the cart animation smoother"), agents iterate. Ship it.
+          </p>
+
+          <h3>Build Roadmap</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>What</th>
+                  <th>Tech</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span style="color:var(--green)">E0</span></td>
+                  <td>VS Code extension — GEMMA sidebar + Quest Board panel + agent status</td>
+                  <td>VS Code Extension API, TypeScript, WebView</td>
+                </tr>
+                <tr>
+                  <td><span style="color:var(--accent)">E1</span></td>
+                  <td>Forge Alpha — standalone IDE shell (Code OSS fork), multi-model routing</td>
+                  <td>Electron/Tauri, Monaco editor, MCP, AI SDK</td>
+                </tr>
+                <tr>
+                  <td><span style="color:var(--purple)">E2</span></td>
+                  <td>Forge Beta — full agent army, parallel execution, quest-integrated workflows</td>
+                  <td>Custom orchestrator, LangGraph, MCP ecosystem</td>
+                </tr>
+                <tr>
+                  <td><span style="color:var(--orange)">E3+</span></td>
+                  <td>Forge Product — "GEMMA Forge for Teams" — the IDE companies buy</td>
+                  <td>Multi-tenant, enterprise auth, SOC 2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- QUEST BOARD -->
+        <div class="part" id="quest-board">
+          <div class="part-header">
+            <div
+              class="part-num"
+              style="
+                background: rgba(34, 197, 94, 0.08);
+                border-color: rgba(34, 197, 94, 0.3);
+                color: #22c55e;
+              "
+            >
+              🎯
+            </div>
+            <div class="part-title">Quest Board — Jira Killer</div>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-icon">⚔️</div>
+            <div>
+              <p>
+                <strong>Jira is a database with a UI. Quest Board is an AI that manages your projects.</strong>
+                No tickets. No story points. No sprint planning. No daily standups.
+                Quests auto-create, agents auto-execute, AI auto-QA, payouts auto-calculate.
+              </p>
+            </div>
+          </div>
+
+          <h3>Why Jira Fails in the AI Age</h3>
+          <div class="feature-grid">
+            <div class="endgame-card" style="border-left:3px solid var(--accent)">
+              <strong style="color:var(--accent)">Manual Ticket Creation</strong>
+              <p>15-30 min per ticket for specs + acceptance criteria. AI does it in seconds.</p>
+            </div>
+            <div class="endgame-card" style="border-left:3px solid var(--orange)">
+              <strong style="color:var(--orange)">Manual Status Updates</strong>
+              <p>Drag cards across columns. In A-OS, agents update status as they work.</p>
+            </div>
+            <div class="endgame-card" style="border-left:3px solid var(--purple)">
+              <strong style="color:var(--purple)">No Pay Connection</strong>
+              <p>Jira doesn't know what work is worth. Quest Board feeds Portrait + EVP directly.</p>
+            </div>
+            <div class="endgame-card" style="border-left:3px solid var(--green)">
+              <strong style="color:var(--green)">No Real Verification</strong>
+              <p>"Done" = someone dragged a card. A-OS "Done" = AI QA verified all DoD criteria.</p>
+            </div>
+          </div>
+
+          <h3>Quest Lifecycle</h3>
+          <div class="flow">
+            <div class="flow-step">AI scans market + code debt</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Auto-creates quest + DoD</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Routes via Portrait Algorithm</div>
+          </div>
+          <div class="flow">
+            <div class="flow-step">Forge spawns agents</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Developer reviews + approves</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">AI QA verifies DoD</div>
+          </div>
+          <div class="flow">
+            <div class="flow-step">Deploy agent ships to prod</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Portrait updates + XP earned</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color:var(--green)">EVP payout → same-day 💰</div>
+          </div>
+
+          <h3>Jira → Quest Board Comparison</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jira Feature</th>
+                  <th>Quest Board</th>
+                  <th>Improvement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Create ticket</td>
+                  <td>AI auto-generates from market signals / code debt</td>
+                  <td style="color:var(--green)">90% less effort</td>
+                </tr>
+                <tr>
+                  <td>Sprint planning</td>
+                  <td>Continuous flow — quests auto-prioritize by impact</td>
+                  <td style="color:var(--green)">No 2-hour meetings</td>
+                </tr>
+                <tr>
+                  <td>Daily standup</td>
+                  <td>Quest Board IS the standup — real-time progress</td>
+                  <td style="color:var(--green)">Zero meetings</td>
+                </tr>
+                <tr>
+                  <td>Story point estimates</td>
+                  <td>AI estimates complexity from historical quest data</td>
+                  <td style="color:var(--green)">No planning poker</td>
+                </tr>
+                <tr>
+                  <td>Definition of Done</td>
+                  <td>Machine-readable DoD JSON, verified by AI QA</td>
+                  <td style="color:var(--green)">Objectively verified</td>
+                </tr>
+                <tr>
+                  <td>Retrospective</td>
+                  <td>Portrait Algorithm continuously analyzes patterns</td>
+                  <td style="color:var(--green)">No bi-weekly theater</td>
+                </tr>
+                <tr>
+                  <td>Velocity metrics</td>
+                  <td>Real-time quests/complexity/quality/speed</td>
+                  <td style="color:var(--green)">Always accurate</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AGENT ORCHESTRATION -->
+        <div class="part" id="agent-orchestration">
+          <div class="part-header">
+            <div
+              class="part-num"
+              style="
+                background: rgba(168, 85, 247, 0.08);
+                border-color: rgba(168, 85, 247, 0.3);
+                color: #a855f7;
+              "
+            >
+              🤖
+            </div>
+            <div class="part-title">Multi-Agent Orchestration</div>
+          </div>
+
+          <p>
+            A-OS uses an <strong>Orchestrator-Workers</strong> pattern
+            (Anthropic, 2025) with event-driven pub/sub communication.
+            One orchestrator receives human intent → decomposes → selects
+            optimal model per sub-task → spawns specialist agents in parallel
+            → monitors → synthesizes.
+          </p>
+
+          <h3>Key Architecture Decisions</h3>
+          <div class="feature-grid">
+            <div class="endgame-card" style="border-left:3px solid #00d2ff">
+              <strong style="color:#00d2ff">🔌 MCP for All Tools</strong>
+              <p>Every agent uses Model Context Protocol for tool access. Add a tool = write one MCP server.</p>
+            </div>
+            <div class="endgame-card" style="border-left:3px solid #a855f7">
+              <strong style="color:#a855f7">📡 Event-Driven Comms</strong>
+              <p>Pub/sub over synchronous HTTP. Parallel execution, fault tolerance, loose coupling.</p>
+            </div>
+            <div class="endgame-card" style="border-left:3px solid #22c55e">
+              <strong style="color:#22c55e">🔄 Plan → Act → Verify</strong>
+              <p>Every agent plans, executes in sandbox, self-verifies against DoD, reports confidence.</p>
+            </div>
+            <div class="endgame-card" style="border-left:3px solid #f59e0b">
+              <strong style="color:#f59e0b">🎯 Agent Cards</strong>
+              <p>Machine-readable capability discovery. Orchestrator reads cards to decide which agents to spawn.</p>
+            </div>
+          </div>
+
+          <h3>Framework Path</h3>
+          <div class="flow">
+            <div class="flow-step" style="border-color:#00d2ff">MCP (now)</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color:#a855f7">LangGraph (E0-E1)</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="border-color:var(--green)">Custom Orchestrator (E2+)</div>
+          </div>
+          <p style="margin-top:8px; color:var(--text-secondary)">
+            MCP as universal tool layer → LangGraph for agent state machines →
+            Custom event-driven orchestrator when architecture is validated.
+          </p>
+        </div>
+
+        <!-- BUILD VS BUY -->
+        <div class="part" id="build-vs-buy">
+          <div class="part-header">
+            <div
+              class="part-num"
+              style="
+                background: rgba(251, 146, 60, 0.08);
+                border-color: rgba(251, 146, 60, 0.3);
+                color: #fb923c;
+              "
+            >
+              ⚖️
+            </div>
+            <div class="part-title">Build vs Buy vs API</div>
+          </div>
+
+          <p>
+            Not everything needs to be built from scratch. A-OS is strategic:
+            <strong style="color:var(--green)">Build</strong> what's core to the moat.
+            <strong style="color:var(--purple)">API</strong> what's commodity.
+            <strong style="color:var(--orange)">Hybrid</strong> what starts as API and becomes product.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th style="color:var(--green)">Build (Core)</th>
+                  <th style="color:var(--purple)">API (Use Best)</th>
+                  <th style="color:var(--orange)">Hybrid (Wrap→Build)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PM</td>
+                  <td>Quest Board</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>People</td>
+                  <td>Portrait + EVP + XP</td>
+                  <td>Payment rails (Stripe)</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>IDE</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>GEMMA Forge (ext → fork → custom)</td>
+                </tr>
+                <tr>
+                  <td>Comms</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Pulse (Slack bot → custom)</td>
+                </tr>
+                <tr>
+                  <td>Code</td>
+                  <td>Knowledge Graph</td>
+                  <td>GitHub, AI model APIs</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Deploy</td>
+                  <td>—</td>
+                  <td>Vercel / AWS</td>
+                  <td>GEMMA Deploy (wrapper → custom CI)</td>
+                </tr>
+                <tr>
+                  <td>Monitor</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Sentinel (Sentry → custom)</td>
+                </tr>
+                <tr>
+                  <td>Design</td>
+                  <td>—</td>
+                  <td>Image models, Figma API</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-success">
+            <div class="callout-icon">🎯</div>
+            <div>
+              <p>
+                <strong>Rule:</strong> Build what connects PM + performance + compensation.
+                That's the moat no one else has. Everything else — use the best API
+                available and wrap it with A-OS intelligence.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY IN THE LIFE -->
+        <div class="part" id="day-in-the-life">
+          <div class="part-header">
+            <div
+              class="part-num"
+              style="
+                background: rgba(34, 197, 94, 0.08);
+                border-color: rgba(34, 197, 94, 0.3);
+                color: #22c55e;
+              "
+            >
+              ☀️
+            </div>
+            <div class="part-title">A Day in the Life</div>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-icon">👩‍💻</div>
+            <div>
+              <p>
+                No meetings. No Jira. No status updates. No staring at code.
+                <strong>Just output.</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <h4>8:00 AM — Open GEMMA Forge</h4>
+              <p>
+                Fatima opens Forge. Quest Board shows 3 assigned quests.
+                Top quest (Q-142: User Settings Page) — <strong>agents already
+                worked on it overnight</strong>. 23 components, 47 tests, all passing.
+                Status: <span style="color:var(--green)">READY FOR REVIEW</span>.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <h4>8:15 AM — Review Agent Work</h4>
+              <p>
+                Reviews the diff. Says: "Toggle animation too fast. Make it 300ms
+                ease-out. Add preview panel." Forge spawns 2 micro-agents.
+                Updated diff in <strong>90 seconds</strong>. Approves.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <h4>8:20 AM — "Ship It"</h4>
+              <p>
+                Deploy agent: PR → CI (42 tests passing) → auto-merge → staging
+                → smoke tests → production. Pulse notification:
+                <em>"Q-142 live. Response time: 34ms. No errors after 500 requests."</em>
+              </p>
+              <div class="metrics" style="margin-top:12px">
+                <div class="metric">
+                  <div class="metric-value" style="color:var(--green)">+340</div>
+                  <div class="metric-label">XP Earned</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-value" style="color:var(--accent)">$180</div>
+                  <div class="metric-label">EVP Payout</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-value" style="color:var(--purple)">9.2</div>
+                  <div class="metric-label">Quality Score</div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <h4>8:30 AM — Deep Work</h4>
+              <p>
+                Q-156 (Stripe Connect) agents still working. Orchestrator flags:
+                "Webhook handling needs architecture decision." Fatima reviews 3
+                AI-prepared options, picks one, adds a note. Agents resume with
+                new context.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <h4>9:00 AM — No Standup</h4>
+              <p>
+                There is no standup. Quest Board IS the standup. Taha gets a
+                Pulse digest: <em>"3 quests completed overnight. 2 awaiting
+                review. Velocity: 1.3× target. No blockers."</em>
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <h4>2:00 PM — Anchor Window Closes</h4>
+              <p>
+                Fatima's chronotype: 8 AM–2 PM peak. A-OS suggests:
+                <em>"3 quests done. All estimated work complete. Rest recommended."</em>
+              </p>
+              <div class="metrics" style="margin-top:12px">
+                <div class="metric">
+                  <div class="metric-value" style="color:var(--green)">3</div>
+                  <div class="metric-label">Quests Completed</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-value" style="color:var(--accent)">0</div>
+                  <div class="metric-label">Meetings Attended</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-value" style="color:var(--purple)">$420</div>
+                  <div class="metric-label">EVP Earned Today</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-value" style="color:var(--orange)">0</div>
+                  <div class="metric-label">Lines of Code Written</div>
+                </div>
+              </div>
+              <p style="margin-top:8px; color:var(--text-secondary)">
+                In a traditional setup, this output would take 2–3 developers,
+                2–3 days, and 4+ meetings.
+              </p>
+            </div>
+          </div>
+
+          <h3>The Endgame: 20-Person Startup Comparison</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Traditional Stack</th>
+                  <th>A-OS Stack</th>
+                  <th style="color:var(--green)">Delta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Monthly SaaS cost</td>
+                  <td>$10K–19K</td>
+                  <td>$2.5K–4K</td>
+                  <td style="color:var(--green)">-70%</td>
+                </tr>
+                <tr>
+                  <td>Meetings / week</td>
+                  <td>15–20</td>
+                  <td>2–3</td>
+                  <td style="color:var(--green)">-85%</td>
+                </tr>
+                <tr>
+                  <td>Task → production</td>
+                  <td>3–5 days</td>
+                  <td>2–8 hours</td>
+                  <td style="color:var(--green)">-90%</td>
+                </tr>
+                <tr>
+                  <td>Manager overhead</td>
+                  <td>3–4 managers</td>
+                  <td>0</td>
+                  <td style="color:var(--green)">-100%</td>
+                </tr>
+                <tr>
+                  <td>Onboarding time</td>
+                  <td>2–4 weeks</td>
+                  <td>48 hours</td>
+                  <td style="color:var(--green)">-85%</td>
+                </tr>
+                <tr>
+                  <td>Code by humans</td>
+                  <td>100%</td>
+                  <td>10–20%</td>
+                  <td style="color:var(--green)">-80%</td>
+                </tr>
+                <tr>
+                  <td>Pay transparency</td>
+                  <td>Opaque</td>
+                  <td>Algorithmic (EVP)</td>
+                  <td style="color:var(--green)">100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-success">
+            <div class="callout-icon">🚀</div>
+            <div>
+              <p>
+                <strong>A 20-person startup on A-OS operates like a 60-person company
+                using traditional tools.</strong> AI handles the work of 40 people —
+                not by replacing humans, but by eliminating the busywork that
+                consumes 60–80% of human capacity.
+              </p>
+            </div>
+          </div>
+
+          <p style="text-align:center; color:var(--text-secondary); margin-top:16px">
+            Full research & technical details: <code>GEMMA_A_OS_DEVSTACK.md</code>
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CROSS-PLATFORM -->
+        <!-- ============================================ -->
+        <div class="part" id="cross-platform">
+          <div class="part-header">
+            <div class="part-num">X</div>
+            <div class="part-title">Cross-Platform Apps</div>
+          </div>
+
+          <h3>Desktop — Tauri v2</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bundle size</td>
+                  <td><strong>~600KB</strong> (vs Electron 150MB+)</td>
+                </tr>
+                <tr>
+                  <td>System tray</td>
+                  <td>GEMMA always one click away</td>
+                </tr>
+                <tr>
+                  <td>Global hotkey</td>
+                  <td>Ctrl+Shift+G → GEMMA pops up</td>
+                </tr>
+                <tr>
+                  <td>File access</td>
+                  <td>Read/write filesystem for doc gen</td>
+                </tr>
+                <tr>
+                  <td>Offline</td>
+                  <td>Local mini-GEMMA</td>
+                </tr>
+                <tr>
+                  <td>Platforms</td>
+                  <td>Windows, macOS, Linux</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Mobile — Capacitor</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Voice-first</td>
+                  <td>Native speech recognition → GEMMA</td>
+                </tr>
+                <tr>
+                  <td>Push notifications</td>
+                  <td>Session reminders, marketplace updates</td>
+                </tr>
+                <tr>
+                  <td>Share sheet</td>
+                  <td>Share TO and FROM GEMMA</td>
+                </tr>
+                <tr>
+                  <td>Camera</td>
+                  <td>Photo → GEMMA analyzes</td>
+                </tr>
+                <tr>
+                  <td>Platforms</td>
+                  <td>iOS + Android</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="local-inference">Local Mini-GEMMA</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Engine</th>
+                  <th>Models</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Desktop</td>
+                  <td>Ollama</td>
+                  <td>Gemma 3 4B, Phi-4-mini 3.8B, Llama 3.2 3B</td>
+                </tr>
+                <tr>
+                  <td>Mobile</td>
+                  <td>MediaPipe / ExecuTorch</td>
+                  <td>Gemma 3 2B, Phi-4-mini (quantized)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Handles:</strong> Quick questions, offline,
+            privacy-sensitive tasks. <strong>Syncs</strong> with cloud on
+            reconnect.
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- GEMMA BUILDS GEMMA -->
+        <!-- ============================================ -->
+        <div class="part" id="gemma-builds-gemma">
+          <div class="part-header">
+            <div class="part-num">G</div>
+            <div class="part-title">GEMMA Builds GEMMA</div>
+          </div>
+
+          <h3>Recursive Acceleration</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Epoch</th>
+                  <th>How GEMMA Builds GEMMA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>0</td>
+                  <td>
+                    Write marketing copy, plan features, structure codebase,
+                    design UX
+                  </td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>
+                    Onboard beta users, generate docs, write API specs, design
+                    pricing
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>
+                    Coordinate team, manage roadmap, research briefs, train
+                    hires
+                  </td>
+                </tr>
+                <tr>
+                  <td>3–5</td>
+                  <td>
+                    Manage research lab, optimize codebase, design silicon,
+                    write patents
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Human Amplification — Hiring with GEMMA</h3>
+          <ul>
+            <li>
+              <strong>Every hire required</strong> to use GEMMA as primary work
+              tool. Not optional.
+            </li>
+            <li>
+              <strong>Onboarding:</strong> "Here's your GEMMA workspace. It
+              knows our codebase, roadmap, style guide, decision history. Ask
+              GEMMA first."
+            </li>
+            <li>
+              <strong>Institutional memory:</strong> Every decision, meeting,
+              code review → GEMMA's knowledge base.
+            </li>
+            <li>
+              <strong>Hiring filter:</strong> Practical GEMMA exercise in
+              interview process.
+            </li>
+            <li>
+              <strong>Improvement engine:</strong> Every employee failure →
+              prioritized improvement ticket.
+            </li>
+          </ul>
+
+          <h3>Dogfooding by Department</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Uses GEMMA For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Marketing</td>
+                  <td>Copy, campaigns, social content</td>
+                </tr>
+                <tr>
+                  <td>Engineering</td>
+                  <td>Code, architecture, debugging, review</td>
+                </tr>
+                <tr>
+                  <td>Finance</td>
+                  <td>Projections, analysis, reporting</td>
+                </tr>
+                <tr>
+                  <td>Support</td>
+                  <td>Ticket resolution, knowledge base</td>
+                </tr>
+                <tr>
+                  <td>HR</td>
+                  <td>Resume screening, onboarding</td>
+                </tr>
+                <tr>
+                  <td>Product</td>
+                  <td>Roadmap, specs, user research</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- ACCESSIBILITY -->
+        <!-- ============================================ -->
+        <div class="part" id="accessibility">
+          <div class="part-header">
+            <div class="part-num">A</div>
+            <div class="part-title">Accessibility Mission</div>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-icon">🌍</div>
+            <div>
+              <p>
+                The elderly (65+) are the fastest-growing demographic online.
+                The "tech-illiterate" market is enormous and
+                <strong>completely underserved</strong>. ChatGPT, Claude, Gemini
+                all assume baseline tech literacy. GEMMA at τ=1 with voice input
+                is the first AI designed for a grandmother who has never heard
+                the word "prompt."
+              </p>
+            </div>
+          </div>
+
+          <h3>Universal Design</h3>
+          <ul>
+            <li>τ=1 usable by smartphone-only users</li>
+            <li>Voice-first interaction (SaaS + hardware)</li>
+            <li>Visual-first output (diagrams, illustrations)</li>
+            <li>WCAG 2.2 AA: large text, high contrast, screen reader</li>
+            <li>Multi-language support</li>
+          </ul>
+
+          <h3>GEMMA for Kids</h3>
+          <p>
+            Age-appropriate filtering, educational focus, parental controls,
+            COPPA compliance.
+          </p>
+
+          <h3>GEMMA for Seniors</h3>
+          <p>
+            Simplified UI, larger touch targets, phone-call voice interaction,
+            medication/appointment integration.
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- HUMANITY -->
+        <!-- ============================================ -->
+        <div class="part" id="humanity">
+          <div class="part-header">
+            <div class="part-num">H</div>
+            <div class="part-title">GEMMA Saves Humanity</div>
+          </div>
+
+          <blockquote>
+            <strong
+              >Not marketing. The guiding principle for every product
+              decision.</strong
+            >
+          </blockquote>
+
+          <div class="feature-grid reveal-stagger">
+            <div
+              class="endgame-card"
+              style="
+                background: var(--green-bg);
+                border: 1px solid rgba(52, 211, 153, 0.2);
+              "
+            >
+              <h4 style="color: var(--green); margin-top: 0">
+                🎓 Education Equity
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                GEMMA at τ=1 on a $50 phone = first truly adaptive tutor
+                accessible to anyone on Earth.
+              </p>
+            </div>
+            <div
+              class="endgame-card"
+              style="
+                background: var(--purple-bg);
+                border: 1px solid rgba(167, 139, 250, 0.2);
+              "
+            >
+              <h4 style="color: var(--purple); margin-top: 0">
+                🧠 Mental Health
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                Therapy companion. 24/7, free, every language, no waitlist, no
+                stigma.
+              </p>
+            </div>
+            <div
+              class="endgame-card"
+              style="
+                background: var(--blue-bg);
+                border: 1px solid rgba(96, 165, 250, 0.2);
+              "
+            >
+              <h4 style="color: var(--blue); margin-top: 0">
+                👴 Elderly Independence
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                Medications, appointments, finances, video calls. Voice-first,
+                patience-infinite.
+              </p>
+            </div>
+            <div
+              class="endgame-card"
+              style="
+                background: var(--yellow-bg);
+                border: 1px solid rgba(251, 191, 36, 0.2);
+              "
+            >
+              <h4 style="color: var(--yellow); margin-top: 0">
+                🔬 Scientific Acceleration
+              </h4>
+              <p style="margin: 0; font-size: 14px">
+                Research assistant for every scientist. Lit review, hypothesis,
+                methodology — democratized.
+              </p>
+            </div>
+          </div>
+
+          <h3>GEMMA Foundation</h3>
+          <p>
+            501(c)(3). 1% of platform revenue. Free GEMMA for underserved
+            communities worldwide. Modeled on Salesforce 1-1-1.
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SHOWCASE WEBSITE -->
+        <!-- ============================================ -->
+        <div class="part" id="showcase">
+          <div class="part-header">
+            <div class="part-num">W</div>
+            <div class="part-title">Showcase Website Design</div>
+          </div>
+
+          <p>Single-page marketing site at <code>gemma.app</code>:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Section</th>
+                  <th>Content</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Hero</strong></td>
+                  <td>
+                    Gradient (indigo → violet). "The AI That Grows With You."
+                    CTA + animated τ/persona demo.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>The Problem</strong></td>
+                  <td>
+                    "Every AI treats you the same." Side-by-side comparison.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Toolbox</strong></td>
+                  <td>Interactive tool grid with hover previews.</td>
+                </tr>
+                <tr>
+                  <td><strong>Shareability</strong></td>
+                  <td>Mock share card + animated viral loop.</td>
+                </tr>
+                <tr>
+                  <td><strong>Marketplace</strong></td>
+                  <td>
+                    "Make Your GEMMA." Featured creators. Earnings showcase.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Cross-Platform</strong></td>
+                  <td>Desktop + Mobile + Local mockups.</td>
+                </tr>
+                <tr>
+                  <td><strong>Social Proof</strong></td>
+                  <td>User outputs + testimonials.</td>
+                </tr>
+                <tr>
+                  <td><strong>Pricing</strong></td>
+                  <td>Free / Pro $19 / Team $49. Annual toggle.</td>
+                </tr>
+                <tr>
+                  <td><strong>For Everyone</strong></td>
+                  <td>Kids, grandparents, founders, researchers. Vignettes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Footer</strong></td>
+                  <td>Links, socials, "Built with GEMMA."</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Tech:</strong> Next.js 16 (static), Tailwind, shadcn/ui,
+            Framer Motion, <code>next/og</code> dynamic images, Vercel Analytics
+            + PostHog.
+          </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- DECISIONS -->
+        <!-- ============================================ -->
+        <div class="part" id="decisions">
+          <div class="part-header">
+            <div class="part-num">D</div>
+            <div class="part-title">Decision Log</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Decision</th>
+                  <th>Chose</th>
+                  <th>Over</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Default LLM</td>
+                  <td>Flash ($0.30/$2.50)</td>
+                  <td>Pro ($1.25/$10)</td>
+                  <td>4x cheaper, adequate 80%</td>
+                </tr>
+                <tr>
+                  <td>Pricing</td>
+                  <td>Hybrid</td>
+                  <td>Pure usage</td>
+                  <td>Predictability is #1 barrier</td>
+                </tr>
+                <tr>
+                  <td>Badge removal</td>
+                  <td>Paid (Pro)</td>
+                  <td>Free for all</td>
+                  <td>Badge = growth engine</td>
+                </tr>
+                <tr>
+                  <td>OG images</td>
+                  <td>Dynamic <code>next/og</code></td>
+                  <td>Static</td>
+                  <td>Every artifact → unique preview</td>
+                </tr>
+                <tr>
+                  <td>Share link</td>
+                  <td>Context pre-load</td>
+                  <td>Homepage redirect</td>
+                  <td>8–15% vs 2–3% conversion</td>
+                </tr>
+                <tr>
+                  <td>Open source</td>
+                  <td>Core open, platform closed</td>
+                  <td>Fully open/closed</td>
+                  <td>Vercel/LangChain playbook</td>
+                </tr>
+                <tr>
+                  <td>Silicon timing</td>
+                  <td>Year 12+</td>
+                  <td>Earlier</td>
+                  <td>$300–500M tape-out needs $1B+ ARR</td>
+                </tr>
+                <tr>
+                  <td>Pro price</td>
+                  <td>$19/mo</td>
+                  <td>$29/mo</td>
+                  <td>6–8% vs ~4% conversion</td>
+                </tr>
+                <tr>
+                  <td>Desktop</td>
+                  <td>Tauri v2</td>
+                  <td>Electron</td>
+                  <td>10x smaller, Rust, native perf</td>
+                </tr>
+                <tr>
+                  <td>Mobile</td>
+                  <td>Capacitor</td>
+                  <td>React Native</td>
+                  <td>Wraps web — no rewrite</td>
+                </tr>
+                <tr>
+                  <td>Local inference</td>
+                  <td>Ollama</td>
+                  <td>Custom</td>
+                  <td>Community-maintained, cross-platform</td>
+                </tr>
+                <tr>
+                  <td>Marketplace split</td>
+                  <td>80/20</td>
+                  <td>70/30</td>
+                  <td>Attract early creators</td>
+                </tr>
+                <tr>
+                  <td>Creator pricing</td>
+                  <td>Creator controls</td>
+                  <td>Platform-imposed</td>
+                  <td>Max autonomy + diversity</td>
+                </tr>
+                <tr>
+                  <td>A-OS timing</td>
+                  <td>Internal from E0</td>
+                  <td>Build later</td>
+                  <td>Battle-test before productizing</td>
+                </tr>
+                <tr>
+                  <td>Hiring method</td>
+                  <td>Live Eval Sprints</td>
+                  <td>Interviews</td>
+                  <td>Work samples r=.54 vs r=.38</td>
+                </tr>
+                <tr>
+                  <td>Schedule</td>
+                  <td>Flex-ROWE 4-day</td>
+                  <td>Standard 5-day</td>
+                  <td>+35% revenue, -57% resignations</td>
+                </tr>
+                <tr>
+                  <td>Compensation</td>
+                  <td>EVP algorithmic</td>
+                  <td>Manager discretion</td>
+                  <td>Deterministic. Same-day via dopay.</td>
+                </tr>
+                <tr>
+                  <td>Performance</td>
+                  <td>Portrait Algorithm</td>
+                  <td>Stack ranking</td>
+                  <td>Absolute measurement, no forced distribution</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- RISKS -->
+        <!-- ============================================ -->
+        <div class="part" id="risks">
+          <div class="part-header">
+            <div class="part-num">R</div>
+            <div class="part-title">Risk Register</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Risk</th>
+                  <th>Prob</th>
+                  <th>Impact</th>
+                  <th>Mitigation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Gems discontinued</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>E1 SaaS is independent. E0 = distribution only.</td>
+                </tr>
+                <tr>
+                  <td>LLM cost drops</td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td><span class="badge badge-green">Positive</span></td>
+                  <td>Margins improve 78% → 90%, or pass savings.</td>
+                </tr>
+                <tr>
+                  <td>Competitor copies sharing</td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td>First-mover + share graph moat.</td>
+                </tr>
+                <tr>
+                  <td>Conversion &lt; 3%</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>A/B test, Slack-style triggers, Loom reverse trial.</td>
+                </tr>
+                <tr>
+                  <td>ASIC tape-out fails</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>TSMC partnership + 18mo FPGA validation.</td>
+                </tr>
+                <tr>
+                  <td>App Store rejection</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td>Capacitor + native features (voice, camera, push).</td>
+                </tr>
+                <tr>
+                  <td>Marketplace quality</td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td>Quality tiers, ratings, reviews, moderation.</td>
+                </tr>
+                <tr>
+                  <td>Local model gap</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-green">Low</span></td>
+                  <td>Scoped to quick/offline; complex → cloud.</td>
+                </tr>
+                <tr>
+                  <td>Key person risk</td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>
+                    Everything in GEMMA. First hires get equity + context.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Egyptian FX regulatory</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>
+                    Multi-channel payout (dopay + Payoneer + Elevate). Legal
+                    counsel.
+                  </td>
+                </tr>
+                <tr>
+                  <td>AI reactor liability</td>
+                  <td><span class="badge badge-green">Low</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>
+                    Partnership only, not operator. Insurance. Years of
+                    simulation.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Chronotype scheduling resistance</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td>
+                    Default anchor windows. Override for cross-tz meetings.
+                    Track adoption quarterly.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Portrait Algorithm bias</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>
+                    Outcome-based only. Annual third-party bias audit from E2.
+                  </td>
+                </tr>
+                <tr>
+                  <td>A-OS product-market fit</td>
+                  <td><span class="badge badge-yellow">Med</span></td>
+                  <td><span class="badge badge-red">High</span></td>
+                  <td>
+                    2+ years internal dogfooding before launch. Iterate on real
+                    pain.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VERIFICATION -->
+        <!-- ============================================ -->
+        <div class="part" id="verification">
+          <div class="part-header">
+            <div class="part-num">V</div>
+            <div class="part-title">Verification Gates</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gate</th>
+                  <th>Criteria</th>
+                  <th>When</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>E0 / Week 2</td>
+                  <td>
+                    Gem live in 3+ communities, 50+ users, Prompt Polisher
+                    deployed
+                  </td>
+                  <td>Weeks 1–2</td>
+                </tr>
+                <tr>
+                  <td>E0 / Month 1</td>
+                  <td>Landing page live, 5 tools, 500+ users</td>
+                  <td>Month 1</td>
+                </tr>
+                <tr>
+                  <td>E1 / Month 6</td>
+                  <td>
+                    SaaS MVP (auth + memory + sharing). 5K free, 300 paid. OG
+                    working.
+                  </td>
+                  <td>Month 6</td>
+                </tr>
+                <tr>
+                  <td>E1 / Month 12</td>
+                  <td>
+                    $53K MRR. 40K users. Shares &gt; 30% of signups. Desktop
+                    installs. 10+ Marketplace listings.
+                  </td>
+                  <td>Month 12</td>
+                </tr>
+                <tr>
+                  <td>E2 / Year 3</td>
+                  <td>
+                    $8–12M ARR. Series A. API. Mobile on stores. 100+
+                    Marketplace. First creator payout.
+                  </td>
+                  <td>Year 3</td>
+                </tr>
+                <tr>
+                  <td>E3 / Year 7</td>
+                  <td>
+                    $100–200M ARR. Enterprise. Research lab. 1K+ Marketplace.
+                  </td>
+                  <td>Year 7</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-icon">⚠️</div>
+            <div>
+              <p>
+                <strong>Kill/pivot gate:</strong> If GEMMA can't reach the
+                revenue target within 2× the projected timeline, reassess before
+                proceeding to the next epoch.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- THIS WEEK -->
+        <!-- ============================================ -->
+        <div class="part" id="this-week">
+          <div class="part-header">
+            <div class="part-num">!</div>
+            <div class="part-title">What To Do This Week</div>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Day 1–2: Community Seeding</div>
+                <div class="tl-desc">
+                  Share GEMMA Gem link in r/GoogleGemini, r/AITools, and one
+                  Discord/X community. Write post: what GEMMA does differently
+                  (adaptive personality, τ, 5 personas). Track responses.
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Day 3–4: Initialize Project</div>
+                <div class="tl-desc">
+                  <code
+                    >npx create-next-app@latest gemma-web --typescript
+                    --tailwind --app --turbopack</code
+                  >. Install shadcn/ui. Build Prompt Polisher (simplest + most
+                  viral).
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">Day 5–7: Launch Landing Page</div>
+                <div class="tl-desc">
+                  Build showcase landing page (hero + toolbox grid + pricing).
+                  Deploy to Vercel. Set up domain. The public face of GEMMA from
+                  day one.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 40px;
+              padding: 24px;
+              background: linear-gradient(
+                135deg,
+                rgba(124, 106, 239, 0.08),
+                rgba(192, 132, 252, 0.08)
+              );
+              border: 1px solid rgba(124, 106, 239, 0.25);
+              border-radius: 12px;
+              text-align: center;
+            "
+          >
+            <p
+              style="
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--heading);
+                margin-bottom: 8px;
+              "
+            >
+              "GEMMA is not a product. GEMMA is an experience — the first thing
+              in existence that can help you make your dream come true."
+            </p>
+            <p style="color: var(--text-muted); margin: 0; font-size: 14px">
+              Every number verified. Every system designed. Every epoch staged.
+              Now execute.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- /content -->
+    </div>
+    <!-- /main -->
+
+    <!-- BACK TO TOP -->
+    <button
+      class="back-top"
+      id="backTop"
+      onclick="window.scrollTo({ top: 0 })"
+      aria-label="Back to top"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <script>
+      // Sidebar toggle (mobile)
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("sidebarOverlay").classList.toggle("open");
+      }
+
+      // Nav group collapse
+      function toggleNav(el) {
+        el.parentElement.classList.toggle("collapsed");
+      }
+
+      // Back to top
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("backTop")
+          .classList.toggle("visible", window.scrollY > 400);
+      });
+
+      // Active nav highlighting
+      const navLinks = document.querySelectorAll(".nav-items a");
+      const sections = [];
+      navLinks.forEach((a) => {
+        const id = a.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        if (el) sections.push({ el, a });
+      });
+      window.addEventListener(
+        "scroll",
+        () => {
+          let current = null;
+          for (const s of sections) {
+            if (s.el.getBoundingClientRect().top <= 100) current = s;
+          }
+          navLinks.forEach((a) => a.classList.remove("active"));
+          if (current) current.a.classList.add("active");
+        },
+        { passive: true },
+      );
+
+      // Search
+      const searchInput = document.getElementById("searchInput");
+      const searchResults = document.getElementById("searchResults");
+      const searchableSections = [];
+
+      document.querySelectorAll(".part").forEach((part) => {
+        const partTitle = part.querySelector(".part-title")?.textContent || "";
+        part.querySelectorAll("h3, h4, p, li, td, blockquote").forEach((el) => {
+          const text = el.textContent.trim();
+          if (text.length > 10) {
+            searchableSections.push({
+              section: partTitle,
+              text: text.slice(0, 300),
+              el: el.closest("[id]") || part,
+            });
+          }
+        });
+      });
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (q.length < 2) {
+          searchResults.classList.remove("visible");
+          return;
+        }
+        const results = [];
+        for (const s of searchableSections) {
+          const idx = s.text.toLowerCase().indexOf(q);
+          if (idx !== -1 && results.length < 12) {
+            const start = Math.max(0, idx - 30);
+            const end = Math.min(s.text.length, idx + q.length + 50);
+            let snippet =
+              (start > 0 ? "…" : "") +
+              s.text.slice(start, end) +
+              (end < s.text.length ? "…" : "");
+            snippet = snippet.replace(
+              new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"),
+              "<mark>$1</mark>",
+            );
+            results.push({ section: s.section, snippet, el: s.el });
+          }
+        }
+        if (results.length === 0) {
+          searchResults.innerHTML =
+            '<div class="sr-item" style="color:var(--text-muted)">No results found</div>';
+        } else {
+          searchResults.innerHTML = results
+            .map(
+              (r, i) =>
+                `<div class="sr-item" data-idx="${i}"><span class="sr-section">${r.section}</span>${r.snippet}</div>`,
+            )
+            .join("");
+          searchResults.querySelectorAll(".sr-item").forEach((item, i) => {
+            item.addEventListener("click", () => {
+              results[i].el.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+              searchResults.classList.remove("visible");
+              searchInput.value = "";
+            });
+          });
+        }
+        searchResults.classList.add("visible");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-box"))
+          searchResults.classList.remove("visible");
+      });
+
+      // Close sidebar on nav click (mobile)
+      navLinks.forEach((a) =>
+        a.addEventListener("click", () => {
+          if (window.innerWidth <= 1024) toggleSidebar();
+        }),
+      );
+
+      // ========================================
+      // SCROLL PROGRESS BAR
+      // ========================================
+      const scrollProgress = document.getElementById("scrollProgress");
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgress.style.width = progress + "%";
+      }
+      window.addEventListener("scroll", updateScrollProgress, {
+        passive: true,
+      });
+      updateScrollProgress();
+
+      // ========================================
+      // INTERSECTION OBSERVER — SCROLL REVEALS
+      // ========================================
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              // Once revealed, stop observing for performance
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: "0px 0px -60px 0px",
+        },
+      );
+
+      // Auto-tag elements for reveal animations
+      // .part gets a fade-only reveal so children aren't double-hidden
+      document.querySelectorAll(".part").forEach((el) => {
+        el.classList.add("reveal");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll(".epoch-card").forEach((el) => {
+        el.classList.add("reveal-scale");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll(".callout").forEach((el) => {
+        el.classList.add("reveal-left");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll(".metrics").forEach((el) => {
+        el.classList.add("reveal-stagger");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll(".feature-grid").forEach((el) => {
+        el.classList.add("reveal-stagger");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll(".flow").forEach((el) => {
+        el.classList.add("reveal-scale");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll(".table-wrap").forEach((el) => {
+        el.classList.add("reveal");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll(".timeline").forEach((el) => {
+        el.classList.add("reveal");
+        revealObserver.observe(el);
+      });
+
+      // Animate hero on load
+      const hero = document.querySelector(".hero");
+      if (hero) {
+        hero.style.opacity = "0";
+        hero.style.transform = "translateY(30px)";
+        hero.style.transition =
+          "opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1)";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            hero.style.opacity = "1";
+            hero.style.transform = "translateY(0)";
+          });
+        });
+      }
+
+      // Animate hero badges staggered
+      document.querySelectorAll(".hero-badge").forEach((badge, i) => {
+        badge.style.opacity = "0";
+        badge.style.transform = "translateY(16px)";
+        badge.style.transition = `opacity 0.5s cubic-bezier(.22,1,.36,1) ${0.8 + i * 0.12}s, transform 0.5s cubic-bezier(.22,1,.36,1) ${0.8 + i * 0.12}s`;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            badge.style.opacity = "1";
+            badge.style.transform = "translateY(0)";
+          });
+        });
+      });
+
+      // ========================================
+      // ANIMATED COUNTERS FOR METRIC VALUES
+      // ========================================
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const original = el.textContent.trim();
+              const numMatch = original.match(
+                /^([\-+]?)(\$?)(\d[\d,]*\.?\d*)(.*?)$/,
+              );
+              if (numMatch) {
+                const prefix = (numMatch[1] || "") + (numMatch[2] || "");
+                const target = parseFloat(numMatch[3].replace(/,/g, ""));
+                const suffix = numMatch[4] || "";
+                const isDecimal = numMatch[3].includes(".");
+                const duration = 1200;
+                const start = performance.now();
+                function animate(now) {
+                  const elapsed = now - start;
+                  const progress = Math.min(elapsed / duration, 1);
+                  const eased = 1 - Math.pow(1 - progress, 3);
+                  const current = target * eased;
+                  el.textContent =
+                    prefix +
+                    (isDecimal
+                      ? current.toFixed(current < 10 ? 2 : 1)
+                      : Math.round(current).toLocaleString()) +
+                    suffix;
+                  if (progress < 1) requestAnimationFrame(animate);
+                  else el.textContent = original; // restore exact original
+                }
+                requestAnimationFrame(animate);
+              }
+              counterObserver.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      document.querySelectorAll(".metric-value").forEach((el) => {
+        counterObserver.observe(el);
+      });
+    </script>
+  </body>
+</html>

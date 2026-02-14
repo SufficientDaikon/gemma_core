@@ -1,0 +1,49 @@
+{
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome",
+        "--user-data-dir",
+        ".vscode/chrome-user-data",
+        "--viewport-size",
+        "1280x900",
+        "--timeout-navigation",
+        "120000"
+      ]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "Context7-API-Key": "${input:context7-api-key}"
+      }
+    },
+    "virustotal": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@burtthecoder/mcp-virustotal"],
+      "env": {
+        "VIRUSTOTAL_API_KEY": "${input:virustotal-api-key}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "context7-api-key",
+      "description": "Context7 API key (starts with ctx7sk)",
+      "password": true
+    },
+    {
+      "type": "promptString",
+      "id": "virustotal-api-key",
+      "description": "VirusTotal API key",
+      "password": true
+    }
+  ]
+}
